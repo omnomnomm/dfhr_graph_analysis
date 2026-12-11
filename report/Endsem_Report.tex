@@ -84,45 +84,44 @@ Dihydrofolate Reductase}\\[0.5em]
 \end{center}
 \vspace{0.6em}
 
-Antifolate resistance in \textit{Plasmodium falciparum} arises from point mutations in
-dihydrofolate reductase that weaken inhibitor binding. The same mutations would be expected
-to destabilise the enzyme, yet resistant parasites remain viable, so some part of the
-structure absorbs the cost. Earlier adaptive-walk simulations pointed to a recurring group of
-residues, the latent compensatory ridge, as the likely absorber, but established only that it
-is favoured by selection and not that it sits in the right place structurally.
+Antifolate resistance in \textit{Plasmodium falciparum} comes from point mutations in
+dihydrofolate reductase that weaken inhibitor binding. These mutations sit in a packed active
+site and would be expected to destabilise the enzyme, but resistant parasites remain viable.
+Earlier adaptive-walk simulations in this group found a recurring group of eleven residues,
+called the latent compensatory ridge, that selection keeps returning to. Those simulations
+show the ridge is favoured evolutionarily. They do not show it is positioned to do anything
+structurally, and that is what this project set out to test.
 
-This report covers the project in full. Three one-microsecond trajectories, for the wild type
-and the S99N and I155L variants, were converted into time-resolved contact networks over ten
-100~ns windows, alongside correlation networks and a hybrid of the two, and each construction
-was checked for how far it can be trusted. The contact networks are stable: edge counts stay
-within a nine percent band across a microsecond and vary smoothly with the occupancy threshold
-rather than collapsing, so the topology is not an artefact of the cutoff. The correlation
-networks behave differently. The matrix converges at 100~ns, but the thresholded graph swings
-by a factor of four to nine between windows, which traces to the shape of the correlation
-distribution rather than to inadequate sampling.
+Three one-microsecond trajectories were used, for the wild type and the S99N and I155L
+variants. Each was split into ten 100~ns windows and converted into contact, correlation and
+hybrid residue networks, giving ninety networks in total. The construction was checked before
+any of it was used. Contact networks are stable, with edge counts varying by about nine
+percent over a microsecond, and the occupancy threshold can be moved between 0.25 and 0.90
+without the topology changing character, because occupancy is bimodal. Correlation networks
+are not stable: the matrix itself reproduces well, but the thresholded graph swings by a
+factor of four to nine between windows, because the correlation distribution is unimodal and
+any cutoff falls in a crowded region.
 
-On that foundation the networks were analysed. Global organisation is conserved: across the
-three variants the mean degree stays within 9.0 to 9.7, global efficiency within 0.313 to
-0.322, characteristic path length within 3.79 to 3.89 and modularity within 0.652 to 0.663,
-and every contact network over every window is connected. Conservation is not uniformity at
-the level of individual edges. Wild-type-relative Jaccard similarity is 0.67 to 0.71 for
-contact networks, 0.77 to 0.80 for hybrid networks and 0.33 for correlation networks, and
-per-residue contact turnover concentrates in two segments, residues 16--27 and 66--90, which
-reach more than twice the protein-wide mean in both mutants. The two mutants' turnover
-profiles correlate at $r = 0.90$, so the same regions reorganise regardless of which mutation
-is present.
+The analysis uses a second contact construction that keeps every pair with nonzero occupancy
+instead of thresholding at $\theta = 0.50$, and all results quoted here are from that
+construction unless stated otherwise. Global organisation is conserved across the three
+variants: mean degree 9.04 to 9.74, global efficiency 0.313 to 0.322, path length 3.79 to
+3.89, modularity 0.652 to 0.663, and every network over every window is connected. Individual
+contacts are much less conserved. Wild-type-relative Jaccard similarity is 0.67 to 0.71 for
+contact networks and 0.33 for correlation networks, and per-residue contact turnover is
+concentrated in residues 16--27 and 66--90, which reach about twice the protein-wide mean in
+both mutants. The two mutants' turnover profiles correlate at $r = 0.90$.
 
-The central question is whether the ridge is special, and it is the one that required the most
-care. Against eleven-residue sets drawn at random the ridge looks distinctive: its
-participation coefficient is elevated ($0.505$ versus $0.316$, $p = 0.0006$) and its contact
-turnover is reduced ($0.143$ versus $0.293$, $p = 0.012$). The ridge is also spatially
-compact, with a mean pairwise C$\alpha$ separation of $13.71~\AAA$ against $24.26~\AAA$ for
-unrestricted sets, and compactness alone produces both effects. Against ten thousand sets
-matched on that geometry the turnover difference disappears ($p = 0.21$), the participation
-difference falls by more than an order of magnitude in significance and survives only
-marginally under one of three community-detection methods, and degree-ordered node removal
-shows no ridge-specific effect ($p = 0.52$). The network evidence does not establish that the
-ridge occupies an exceptional position once its spatial clustering is controlled for.
+The ridge was then tested against two sets of ten thousand random eleven-residue sets.
+Against unrestricted sets it looks distinctive: participation coefficient 0.505 against 0.316
+($p = 0.0006$) and contact turnover 0.143 against 0.293 ($p = 0.012$). The ridge is also
+spatially compact, with a mean pairwise C$\alpha$ separation of $13.71~\AAA$ against
+$24.26~\AAA$ for unrestricted sets. Against sets matched on that geometry the turnover result
+disappears ($p = 0.21$) and participation drops to $p = 0.036$, which is weak once five
+metrics have been tested. Participation is also only enriched under one of three
+community-detection methods, and removing the ridge degrades global efficiency no more than
+removing a matched set ($p = 0.52$). On this evidence the contact networks do not show that
+the ridge occupies a special structural position once its compactness is accounted for.
 
 \clearpage
 
@@ -157,16 +156,19 @@ antifolates pyrimethamine and cycloguanil act on the reductase domain.
 
 Resistance is well characterised genetically. S108N appears first and causes the initial loss
 of pyrimethamine affinity, after which N51I, C59R and I164L accumulate on that background to
-give the highly resistant quadruple mutant~\cite{cowman,peterson,sirawaraporn}.
+give the highly resistant quadruple mutant~\cite{cowman,peterson,sirawaraporn}. Crystal
+structures of the mutant enzymes show how the substitutions interfere with inhibitor
+binding~\cite{yuvaniyama}, and the enzyme is often used as a case study in designing drugs
+against targets where resistance is already established~\cite{yuthavong}.
 
 \section{The Paradox}
 Why the mutations reduce drug binding is not mysterious. Pyrimethamine and dihydrofolate
-occupy overlapping space, so a substitution that obstructs one obstructs the other. The puzzle
-is why the enzyme still works. Substituting a residue inside a packed active site normally
-costs something, because side chains are selected over long periods to fit their surroundings.
-Resistant parasites do not behave like organisms carrying a damaged enzyme. They grow, they
-transmit, and where drug pressure has been sustained the resistant alleles dominate. Something
-in the structure takes up the slack.
+occupy overlapping space, so a substitution that obstructs one obstructs the other. The
+puzzle is why the enzyme still works. Substituting a residue inside a packed active site
+normally costs something, because side chains are selected over long periods to fit their
+surroundings. Resistant parasites do not behave like organisms carrying a damaged enzyme.
+They grow, they transmit, and where drug pressure has been sustained the resistant alleles
+dominate. Something in the structure takes up the slack.
 
 \section{The Latent Compensatory Ridge}
 Earlier work in this group offers a candidate. Adaptive-walk simulations run with the PfPATH
@@ -174,15 +176,21 @@ framework were started from different resistance mutations and allowed to explor
 function-preserving substitutions~\cite{muzata}. The walks converged on the same small group
 of residues regardless of starting point. That group, the latent compensatory ridge, consists
 of residues 48, 52, 95, 137, 139, 140, 160, 164, 165, 168 and 169 in the numbering used here.
-Two of them, M95I and F164A, are being examined experimentally by Bis-ANS fluorescence and
-FTIR.
 
-That result says selection keeps finding these residues. It does not say why.
+Two points about why this matters. Compensatory mutation is a known mechanism in this enzyme
+family: Brown and colleagues~\cite{brown} showed experimentally that secondary substitutions
+can restore fitness lost to resistance mutations in dihydrofolate reductase, so a
+compensating set of residues is a reasonable thing to look for. And the convergence is across
+starting points, which is harder to explain as an artefact of any one mutational background
+than a result from a single walk would be. Two of the eleven, M95I and F164A, are currently
+being examined experimentally by Bis-ANS fluorescence and FTIR.
+
+What the simulations do not establish is any structural reason for the convergence.
 
 \section{Problem Statement}
 For the ridge to absorb the cost of resistance mutations it has to be in the right place,
-lying between the mutation sites and the parts of the enzyme that do the chemistry, namely the
-active site and the NADPH-binding site. If the ridge residues sit on the structural paths
+lying between the mutation sites and the parts of the enzyme that do the chemistry, namely
+the active site and the NADPH-binding site. If the ridge residues sit on the structural paths
 connecting those regions, or occupy otherwise distinctive network positions, the compensation
 story has a physical basis. If not, the evolutionary result still holds but needs another
 explanation.
@@ -193,24 +201,23 @@ structure into an object graph theory can work on, so questions about paths, bot
 communities become computable.
 
 The project has six objectives in three groups: whether the network holds up across variants
-and over simulated time, what rewires locally at the active site, the NADPH site and the ridge
-in each mutant, and whether the ridge is special compared against randomly chosen residue sets
-and lies on the shortest paths between the resistance sites and the functional core.
+and over simulated time, what rewires locally at the active site, the NADPH site and the
+ridge in each mutant, and whether the ridge is special compared against randomly chosen
+residue sets and lies on the shortest paths between the resistance sites and the functional
+core.
 
 \section{Scope of This Report}
-This report covers the project end to end. Chapters~\ref{ch:method} to~\ref{ch:construction}
-build the networks and establish how far they can be trusted, which was the content of the
-mid-semester report. Chapter~\ref{ch:analysis} analyses them, which is the work of the second
-half: whether global organisation is conserved across variants, what reorganises locally, and
-whether the ridge is distinguishable from comparable residue sets. The third of those is the
-question the project exists to answer, and most of Chapter~\ref{ch:analysis} is given to the
-control that decides it.
+This report covers the project end to end. Chapters~\ref{ch:method}
+to~\ref{ch:construction} build the networks and establish how far they can be trusted, which
+was the content of the mid-semester report. Chapter~\ref{ch:analysis} analyses them, which is
+the work of the second half.
 
-Two limitations set the boundary of what follows. The active-site and NADPH-site residue lists
-remained unavailable throughout, so the shortest-path objective is not attempted;
-Section~\ref{sec:blocked} states what is ready to run the moment those lists arrive. The work
-is restricted to the three variants simulated locally, wild type, S99N and I155L, rather than
-the nine genotypes of the concurrent study from this group~\cite{icbcb}.
+Two limitations set the boundary. The active-site and NADPH-site residue lists were not
+available at any point in the project, so the shortest-path objective is not attempted;
+Section~\ref{sec:blocked} states what is ready to run if those lists arrive. The work is also
+restricted to the three variants simulated locally rather than the nine genotypes of the
+concurrent study from this group~\cite{icbcb}. Section~\ref{sec:limits} lists the limitations
+of the analysis itself.
 
 One note on numbering. The construct is numbered nine residues below the canonical sequence,
 so S99N here is the literature's S108N and I155L is I164L. The offset was verified residue by
@@ -225,31 +232,55 @@ Peterson and colleagues~\cite{peterson} independently identified point mutations
 reductase domain of resistant isolates, with S108N present in essentially every resistant
 line. Sirawaraporn and colleagues~\cite{sirawaraporn} later expressed the mutant enzymes and
 measured their kinetics, confirming both the loss of pyrimethamine binding and the retention
-of catalytic activity. The ordering matters here: S108N comes first and the other
-substitutions accumulate on that background, which is the pattern expected when later
-mutations depend on earlier ones.
+of catalytic activity. The ordering matters: S108N comes first and the other substitutions
+accumulate on that background, which is the pattern expected when later mutations depend on
+earlier ones.
+
+Structural work by Yuvaniyama and colleagues~\cite{yuvaniyama} resolved the enzyme with
+inhibitors bound and showed the steric basis of the affinity loss. Yuthavong and
+colleagues~\cite{yuthavong} review the enzyme as a drug target and discuss why inhibitors
+designed around the mutations have been difficult to develop. Brown and
+colleagues~\cite{brown} provide the experimental precedent for compensation in this enzyme
+family, which is the premise the ridge hypothesis builds on.
 
 \section{Protein Structure as a Network}
-Treating a folded protein as a graph of interacting residues goes back to work on small-world
-properties in protein structures. Atilgan and colleagues~\cite{atilgan} showed that residue
-networks built from contact maps combine short path lengths with high clustering, and used
-degree-preserving rewiring as a null model to argue this is a property of the fold rather than
-of node degrees alone. Di Paola and Giuliani~\cite{dipaola} review the wider use of contact
-networks as a language for allostery.
+Representing a folded protein as a graph of interacting residues goes back to work on
+small-world properties in protein structures. Vendruscolo and colleagues~\cite{vendruscolo}
+showed that residue networks built from native structures have small-world character, and
+that a small number of residues with high closeness are also the ones important in the
+folding transition state. Atilgan and colleagues~\cite{atilgan} made a related argument using
+degree-preserving rewiring as a null model, concluding that short path lengths combined with
+high clustering are a property of the fold rather than of the degree sequence alone. Brinda
+and Vishveshwara~\cite{brinda} built weighted residue networks from side-chain contacts and
+related hub residues to thermal stability. Di Paola and Giuliani~\cite{dipaola} review the
+field and argue that contact-network topology is a natural language for describing allostery.
 
-Most of this literature represents a residue by its C$\alpha$ atom and draws an edge when two
-C$\alpha$ atoms fall within roughly $8~\AAA$. Silveira and colleagues~\cite{silveira} scanned
-cutoffs systematically and found contact sets become complete near $7.0~\AAA$, which places
-the conventional $8~\AAA$ on the safe side.
+Two methodological points recur in this literature and both affect the construction in
+Chapter~\ref{ch:method}. The first is node representation. Most of this work represents a
+residue by its C$\alpha$ atom and draws an edge when two C$\alpha$ atoms fall within roughly
+$8~\AAA$, although Brinda and Vishveshwara~\cite{brinda} argue for side-chain centroids
+instead, which captures chemistry a C$\alpha$ network cannot. The second is the cutoff
+itself. Silveira and colleagues~\cite{silveira} scanned cutoffs systematically and found
+contact sets become complete near $7.0~\AAA$, which places the conventional $8~\AAA$ on the
+safe side.
 
-\section{Dynamical Networks from Molecular Dynamics}
-Static contact maps miss the fact that proteins move. The standard way to bring dynamics in is
-the approach of Sethi and colleagues~\cite{sethi}: two residues are joined when their heavy
-atoms come within $4.5~\AAA$ for more than 75 percent of frames, and the edge weight derives
-from the correlation of their motions as $-\log|C_{ij}|$. The arrangement is worth noting
-carefully, because contacts decide which edges exist and correlation only decides how strong
-they are. The logarithm turns a correlation into a distance, so strongly coupled residues sit
-close together and shortest-path algorithms behave sensibly.
+The metric that matters most for this project is the one del Sol and
+colleagues~\cite{delsol} use: residues that maintain short paths between distant parts of a
+structure tend to be the ones that mediate signalling. That is close to the claim being
+tested about the ridge, and it is the reason betweenness and participation are measured here
+rather than degree alone.
+
+\section{Static and Dynamic Networks}
+A single crystal structure gives one contact map, and a contact map from one conformation
+cannot distinguish a contact that is always present from one that happens to be present in
+the deposited structure. This is the main limitation of the static work above. Molecular
+dynamics addresses it by sampling many conformations, and the standard way of turning a
+trajectory into a network is the approach of Sethi and colleagues~\cite{sethi}: two residues
+are joined when their heavy atoms come within $4.5~\AAA$ for more than 75 percent of frames,
+and the edge weight derives from the correlation of their motions as $-\log|C_{ij}|$. Here
+contacts decide which edges exist and correlation only decides how strong they are. The
+logarithm turns a correlation into a distance, so strongly coupled residues sit close
+together and shortest-path algorithms behave sensibly.
 
 The Bio3D package~\cite{bio3d} implements this family of methods and supplies the defaults
 used in much of the applied literature, including a $4.5~\AAA$ contact cutoff, a minimum
@@ -257,37 +288,52 @@ sequence separation of three and a 75 percent persistence requirement. Those def
 the parameters in Chapter~\ref{ch:method}.
 
 Correlation matrices are also used on their own, the motivation being that allosteric
-communication need not travel along a chain of physical contacts. The difficulty, which
-Chapter~\ref{ch:construction} returns to with data, is that turning a correlation matrix into
-a graph requires a cutoff and there is no principled value for it.
+communication need not travel along a chain of physical contacts. The difficulty is that
+turning a correlation matrix into a graph requires a cutoff and there is no principled value
+for it. Chapter~\ref{ch:construction} returns to this with data from these trajectories.
 
-\section{Node Roles and Null Models}
-The metrics used in Chapter~\ref{ch:analysis} come from the functional cartography of
+\section{Community Structure and Node Roles}
+The node metrics used in Chapter~\ref{ch:analysis} come from the functional cartography of
 Guimer\`a and Amaral~\cite{guimera}. The participation coefficient of a node measures how its
 edges distribute across communities, so a node whose neighbours all sit in one module scores
 zero and a node bridging several scores close to one. The within-module degree $z$-score
 measures how well connected a node is relative to the other members of its own module. The
-pair separates two different senses of importance, local hub and inter-module connector, which
-a single centrality conflates.
+two separate local hub from inter-module connector, which a single centrality conflates. For
+a residue proposed to link the mutation sites to the functional core, participation is the
+more directly relevant of the two.
+
+Both depend on a community partition, so the choice of community-detection algorithm matters.
+Girvan and Newman~\cite{girvan} introduced community detection by iterative removal of
+high-betweenness edges; Newman~\cite{newman} formalised modularity as the quantity such
+methods optimise; Blondel and colleagues~\cite{blondel} gave the Louvain method, which
+optimises modularity greedily and is fast enough to run many times. Because these algorithms
+can disagree about the same graph, Chapter~\ref{ch:analysis} repeats the main test under
+three of them rather than reporting one.
 
 Node removal follows the attack-tolerance framing of Albert and colleagues~\cite{albert}:
-remove nodes in a fixed order, recompute a global property after each removal, and compare the
-resulting curve against curves from comparable sets.
+remove nodes in a fixed order, recompute a global property after each removal, and compare
+the resulting curve against curves from comparable sets.
 
-The question of what counts as comparable is the methodological core of the second half. A
-null model that samples residue sets uniformly from the protein tests whether the ridge
-differs from an arbitrary collection of residues, which is not the claim at issue. The ridge
-is a spatially coherent group, and spatial coherence by itself changes network statistics. The
-control has to hold geometry fixed and vary only identity.
+\section{Null Models and Where This Work Fits}
+Deciding what counts as a comparable set is the part of the methodology I spent most time on.
+A null model that samples residue sets uniformly from the protein tests whether the ridge
+differs from an arbitrary collection of residues. That is not the claim at issue. The ridge
+is a spatially coherent group, and spatial coherence by itself changes network statistics,
+because residues near each other in space share neighbours and tend to fall in the same
+community. A control that does not hold geometry fixed cannot separate the two.
 
-\section{Where This Work Fits}
+Degree-preserving rewiring~\cite{atilgan} is the standard null in this literature, but it
+tests a different question: whether the observed topology could arise from the degree
+sequence alone. Here the graph is fixed and the question is about which eleven nodes were
+selected, so the randomisation has to be over residue sets rather than over edges.
+
 The prior work established that the ridge is evolutionarily favoured. Convergence in an
-evolutionary simulation does not by itself show that the residues are structurally positioned
-to bridge the resistance sites to the functional core. That is a claim about geometry in the
-folded protein, and it needs testing on structures. A concurrent study from this
-group~\cite{icbcb} poses the same question across nine genotypes and with ligand-bound
-simulations; the present report covers the three variants available locally and is restricted
-to the apo networks.
+evolutionary simulation does not show that the residues are structurally positioned to bridge
+the resistance sites to the functional core, which is a claim about geometry in the folded
+protein. A concurrent study from this group~\cite{icbcb} asks the same question across nine
+genotypes and includes pyrimethamine-bound simulations. This report covers the three variants
+available locally, is restricted to the apo networks, and overlaps that study in the global
+comparison and the ridge test.
 
 %% ===================================================== 3. Methodology
 \chapter{Methodology}
@@ -301,8 +347,8 @@ sampling causes no difficulty because every analysis is defined over a fixed int
 simulated time rather than a fixed number of frames.
 
 \section{The Pipeline}
-Figure~\ref{fig:pipeline} shows the sequence of objects built from each trajectory. Each stage
-is defined below.
+Figure~\ref{fig:pipeline} shows the sequence of objects built from each trajectory. Each
+stage is defined below.
 
 \begin{figure}[htbp]
 \centering
@@ -324,12 +370,12 @@ theory.}
 \end{figure}
 
 \section{Coordinates, Distance and Contact}
-Trajectories were read with MDTraj using chunked loading, selecting the 219 C$\alpha$ atoms at
-load time so only those coordinates are ever held in memory. The result is an array $X$ of
+Trajectories were read with MDTraj using chunked loading, selecting the 219 C$\alpha$ atoms
+at load time so only those coordinates are ever held in memory. The result is an array $X$ of
 shape $T \times N \times 3$ with $N = 219$, converted from nanometres to \AAA ngstr\"oms.
 Representing each residue by one atom reduces about 3,650 protein atoms per frame to 219,
 which is what makes frame-by-frame analysis of a microsecond tractable. The cost is that side
-chain identity does not enter the network, a point Chapter~\ref{ch:construction} returns to.
+chain identity does not enter the network, which Section~\ref{sec:calimit} discusses.
 
 For every frame the pairwise distance matrix is
 $D^{(t)}_{ij} = \lVert X_{t,i,:} - X_{t,j,:} \rVert_2$.
@@ -354,13 +400,13 @@ a pair spends in contact:
 W_{ij} = \frac{1}{T}\sum_{t=1}^{T} C^{(t)}_{ij} \in [0,1]
 \end{equation}
 
-The order of operations is important and easy to reverse by mistake. Contacts are evaluated
-per frame and then averaged, never the other way round, because the contact test is not linear
-in position and an averaged structure can place an atom where it never was.
+Contacts are evaluated per frame and then averaged, not the other way round. The contact test
+is not linear in position, and an averaged structure can place an atom where it never
+actually was.
 
-Each trajectory is divided into ten windows of 100~ns, giving one occupancy matrix per window.
-A single time average would hide exactly the variation the analysis is meant to detect.
-Thresholding gives the network:
+Each trajectory is divided into ten windows of 100~ns, giving one occupancy matrix per
+window. A single time average over the whole microsecond would hide the variation the
+analysis is meant to detect. Thresholding gives the network:
 \begin{equation}
 G = (V, E, w), \qquad V = \{1,\dots,219\}, \qquad
 E = \big\{\{i,j\} : W_{ij} \geq \theta \big\}
@@ -369,9 +415,9 @@ E = \big\{\{i,j\} : W_{ij} \geq \theta \big\}
 Each edge carries two attributes. The first, \texttt{weight}, holds the occupancy, which is a
 strength. The second, \texttt{distance}, holds $-\log$ of it. The distinction is necessary
 because several NetworkX routines, betweenness among them, read an attribute named
-\texttt{weight} as a cost to minimise, so passing a strength inverts the meaning and the most
-persistent contacts come out as the furthest apart. All path-based measures use
-\texttt{distance}, subject to the qualification in Section~\ref{sec:nodemetrics}.
+\texttt{weight} as a cost to minimise. Passing a strength there inverts the meaning, and the
+most persistent contacts come out as the furthest apart. Path-based measures use
+\texttt{distance}, subject to Section~\ref{sec:nodemetrics}.
 
 \section{Correlation and Hybrid Networks}
 The dynamic cross-correlation matrix asks whether residues move together rather than whether
@@ -392,10 +438,10 @@ w_h = \sqrt{W_{ij} \cdot |R_{ij}|}
 \end{equation}
 
 \section{Parameters and Software}
-Table~\ref{tab:params} lists the parameters. The $8~\AAA$ bound and sequence separation of two
-follow standard practice~\cite{silveira,bio3d}; $\theta_h = 0.75$ matches the frame criterion
-of Sethi and colleagues~\cite{sethi}; the correlation cutoff is scanned rather than fixed, for
-reasons given in Chapter~\ref{ch:construction}.
+Table~\ref{tab:params} lists the parameters. The $8~\AAA$ bound and sequence separation of
+two follow standard practice~\cite{silveira,bio3d}; $\theta_h = 0.75$ matches the frame
+criterion of Sethi and colleagues~\cite{sethi}; the correlation cutoff is scanned rather than
+fixed, for reasons given in Chapter~\ref{ch:construction}.
 
 \begin{table}[htbp]
 \centering
@@ -420,48 +466,47 @@ Window & 100~ns & Ten windows per microsecond \\
 
 The analysis runs in Python, with MDTraj for trajectory reading, NumPy for the distance and
 correlation arithmetic and NetworkX for the graphs. GROMACS 2026.3 handled trajectory fitting
-and RMSD. The construction is collected in one notebook so that any variant can be rebuilt in
-a single pass, and the second-half analysis is a single script that reads its cached output.
+and RMSD.
 
-\section{The Network Used for the Second-Half Analysis}
+\section{The Network Used in Chapter~\ref{ch:analysis}}
 \label{sec:netdef}
-One construction decision changed between the two halves and must be stated plainly.
+One construction decision changed between the two halves of the project.
 
 The networks validated in Chapter~\ref{ch:construction} threshold occupancy at
-$\theta = 0.50$, keeping only pairs in contact for at least half a window. The analysis in
-Chapter~\ref{ch:analysis} instead keeps every pair with nonzero occupancy, weighting each edge
-by that occupancy. This follows the construction used in the concurrent study~\cite{icbcb} and
-makes the two directly comparable. It also removes an artefact: at $\theta = 0.50$ between
-seven and ten residues per window are isolated, so a protein-wide characteristic path length
-is undefined and has to be taken over the giant component instead. On nonzero occupancy every
-contact network over every window and variant is connected, which is both tidier and a result
-in its own right.
+$\theta = 0.50$, keeping only pairs in contact for at least half a window.
+Chapter~\ref{ch:analysis} instead keeps every pair with nonzero occupancy, weighting each
+edge by that occupancy. This follows the construction used in the concurrent
+study~\cite{icbcb} and makes the two directly comparable. It also removes a nuisance: at
+$\theta = 0.50$ between seven and ten residues per window are isolated, so a protein-wide
+characteristic path length is undefined and has to be taken over the giant component instead.
+On nonzero occupancy every contact network over every window and variant is connected.
 
 The thresholded networks are not discarded. Table~\ref{tab:global} reports both, so the
-conclusions can be checked against the construction validated here.
+conclusions can be checked against the construction validated in
+Chapter~\ref{ch:construction}.
 
 \section{Node Metrics}
 \label{sec:nodemetrics}
-Communities are detected with the Louvain method. Louvain is stochastic, so a single seed
+Communities are detected with Louvain~\cite{blondel}. Louvain is stochastic, so a single seed
 would make window-to-window variation partly algorithmic; the partition used is the
 highest-modularity one over a fixed set of ten seeds, which is deterministic given the graph.
-Given a partition, the participation coefficient and within-module $z$-score follow
-Guimer\`a and Amaral~\cite{guimera}:
+Given a partition, the participation coefficient and within-module $z$-score
+follow~\cite{guimera}:
 \begin{equation}
 P_i = 1 - \sum_{c} \left(\frac{k_{ic}}{k_i}\right)^{2},
 \qquad
 z_i = \frac{k_{i,c(i)} - \langle k_{j,c(i)} \rangle_{j \in c(i)}}
             {\sigma\big(k_{j,c(i)}\big)_{j \in c(i)}}
 \end{equation}
-where $k_{ic}$ is the number of edges from node $i$ into community $c$ and $c(i)$ is $i$'s own
-community. Degree, betweenness, harmonic centrality and $k$-core number are computed
+where $k_{ic}$ is the number of edges from node $i$ into community $c$ and $c(i)$ is $i$'s
+own community. Degree, betweenness, harmonic centrality and $k$-core number are computed
 alongside.
 
-Path-based measures in Chapter~\ref{ch:analysis} are unweighted. The reason is a consequence
-of Section~\ref{sec:bimodal}: surviving contact edges almost all have occupancy close to one,
-so the derived distance $-\log W_{ij}$ is close to zero and many values are exactly zero.
-Weighted shortest paths would then be decided by floating-point noise rather than by
-structure. Harmonic centrality replaces closeness so that disconnected cases remain defined.
+Path-based measures in Chapter~\ref{ch:analysis} are unweighted. This follows from
+Section~\ref{sec:bimodal}: surviving contact edges almost all have occupancy close to one, so
+the derived distance $-\log W_{ij}$ is close to zero and many values are exactly zero.
+Weighted shortest paths would then be decided by floating-point noise. Harmonic centrality
+replaces closeness so that disconnected cases remain defined.
 
 \section{Contact Turnover}
 Per-residue wild-type-relative contact turnover is the Jaccard distance between a residue's
@@ -471,8 +516,8 @@ T_i = \frac{\big|N^{\mathrm{mut}}_i \,\triangle\, N^{\mathrm{WT}}_i\big|}
            {\big|N^{\mathrm{mut}}_i \,\cup\, N^{\mathrm{WT}}_i\big|}
 \end{equation}
 so $T_i = 0$ means an unchanged neighbourhood and $T_i = 1$ means no shared partner. Values
-are averaged over the ten windows. The measure records reorganisation relative to wild type,
-not the lifetime of any individual contact.
+are averaged over the ten windows. This records reorganisation relative to wild type, not the
+lifetime of any individual contact.
 
 \section{The Two Null Models}
 \label{sec:nulls}
@@ -482,18 +527,27 @@ residues themselves.
 The \textbf{unrestricted} null draws $10{,}000$ sets uniformly from the remaining 208
 residues. It asks whether the ridge differs from an arbitrary group of residues.
 
-The \textbf{spatially matched} null holds geometry fixed. Each candidate set is drawn from a
-randomized spatial neighbourhood: a seed residue is chosen, a radius between 11 and 60 nearest
-neighbours is chosen at random, and eleven residues are drawn from within it. No network
-information enters this step. Each candidate is summarised by its 55 sorted pairwise C$\alpha$
-distances and scored against the ridge's own signature by the 1-Wasserstein distance, which
-for equal-size samples is the mean absolute difference between the sorted vectors:
-\begin{equation}
-d_W(S, R) = \frac{1}{55}\sum_{k=1}^{55} \big| s_{(k)} - r_{(k)} \big|
-\end{equation}
-$300{,}000$ unique candidates are generated and the closest $10{,}000$ form the null. The
-resulting sets match the ridge's compactness closely: mean pairwise separation $13.68~\AAA$
-against the ridge's $13.71~\AAA$, with a mean Wasserstein cost of $1.06~\AAA$.
+The \textbf{spatially matched} null holds geometry roughly fixed. Candidate sets are drawn
+from randomized spatial neighbourhoods, then ranked against the ridge's own geometry:
+
+\begin{enumerate}
+\itemsep0.1em
+\item Pick a seed residue $k$ uniformly from the 208 non-ridge residues.
+\item Pick a radius $r$ uniformly from $\{11,\dots,59\}$ and take the $r$ residues nearest
+      $k$ by mean C$\alpha$ distance.
+\item Draw 11 residues uniformly without replacement from those $r$.
+\item Compute the 55 sorted pairwise C$\alpha$ distances of the candidate, and score it
+      against the ridge's sorted distances $r_{(k)}$ by the 1-Wasserstein distance, which for
+      equal-size samples is the mean absolute difference
+      $d_W = \frac{1}{55}\sum_k |s_{(k)} - r_{(k)}|$.
+\item Repeat for $300{,}000$ unique candidates and keep the $10{,}000$ with the lowest $d_W$.
+\end{enumerate}
+
+No network information enters any step, which matters: if it did, the null would be matched
+on the thing being tested. The resulting sets are close to the ridge in compactness, with a
+mean pairwise separation of $13.68~\AAA$ against the ridge's $13.71~\AAA$ and a mean
+Wasserstein cost of $1.06~\AAA$. Section~\ref{sec:limits} discusses what this criterion does
+and does not control.
 
 Significance is assessed by a two-sided empirical test: the fraction of null sets whose
 statistic departs from the null mean by at least as much as the observed value does.
@@ -502,8 +556,8 @@ statistic departs from the null mean by at least as much as the observed value d
 The ridge and 500 sets from each null undergo identical removal in descending order of degree
 in the original network. Global efficiency is recomputed among surviving nodes after each
 removal, and the resulting curve is integrated over the fraction of the eleven-residue set
-removed to give a single AUC per set. Using the same removal order for every set ensures the
-comparison is about which residues are removed and not about the order of removal.
+removed to give one AUC per set. Using the same removal rule for every set keeps the
+comparison about which residues are removed rather than about the order.
 
 %% ===================================================== 4. Challenges
 \chapter{Challenges}
@@ -511,94 +565,84 @@ comparison is about which residues are removed and not about the order of remova
 \section{An Unsatisfiable Threshold Rule}
 The first attempt to choose the occupancy threshold automatically used the rule: take the
 strictest threshold at which the network stays fully connected and all eleven ridge residues
-are present. No threshold satisfies it, since full connectivity is unreachable at any value
-and even at 0.25 the giant component tops out at 207 of 219 nodes. The function returned
-nothing and, unguarded, that propagated into graph construction and produced a type error
-several steps later.
+are present. No threshold satisfies it. Full connectivity is unreachable at any value, and
+even at 0.25 the giant component tops out at 207 of 219 nodes. The function returned
+\texttt{None} and, unguarded, that propagated into graph construction and produced a type
+error several steps later.
 
-The real problem was the rule. Isolated residues are not a failure: with sequence separation
-above two and a 4 to $8~\AAA$ band, a surface residue in an extended loop can genuinely have
-no qualifying partner. The threshold is now chosen from an empirical sweep and isolates are
-reported rather than eliminated.
+The rule itself was the problem. Isolated residues are not a failure: with sequence
+separation above two and a 4 to $8~\AAA$ band, a surface residue in an extended loop can
+genuinely have no qualifying partner. The threshold is now chosen from the empirical sweep in
+Section~\ref{sec:sweep} and isolates are reported rather than eliminated.
 
-\section{Dependency Conflicts}
-Installing MDTraj upgraded NumPy from 1.26 to 2.x, breaking the declared pin in
-\texttt{correlationplus}. Rather than rolling back I tested whether the conflict was real by
-importing each affected package. All of them, including \texttt{correlationplus}, Numba and
-MDAnalysis, worked under the newer NumPy, so the conflict was declarative only and the
-environment was left alone.
+\section{Environment and Dependencies}
+Installing MDTraj upgraded NumPy from 1.26 to 2.x, which broke the declared pin in
+\texttt{correlationplus}. I tested whether the conflict was real by importing each affected
+package; \texttt{correlationplus}, Numba and MDAnalysis all worked under the newer NumPy, so
+the conflict was declarative only and the environment was left as it was.
 
 \section{A Structural Limitation}
+\label{sec:calimit}
 The second objective asks which contacts are gained and lost at the mutation sites, and a
-C$\alpha$ network cannot answer it. The reason is worth stating precisely because it is easy
-to state wrongly.
+C$\alpha$ network cannot answer it properly.
 
 The simulations were all-atom. Every side chain was present throughout, and reduction to
 C$\alpha$ positions happened afterwards at analysis, so the C$\alpha$ positions were free to
-respond and the network is not blind to side chain changes in principle. What it cannot
-represent is the chemistry itself: an edge records C$\alpha$ to C$\alpha$ proximity, so a
-hydrogen bond a serine hydroxyl makes and an asparagine amide does not is invisible unless it
-moves a backbone. The network measures consequences rather than causes.
+respond to side-chain packing. The network is therefore not blind to side-chain changes in
+principle. What it cannot represent is the chemistry: an edge records C$\alpha$ to C$\alpha$
+proximity, so a hydrogen bond that a serine hydroxyl makes and an asparagine amide does not
+is invisible unless it moves a backbone.
 
 Answering the objective properly means rebuilding on heavy atoms, roughly 1,700 atoms per
-frame instead of 219 and around sixty times the computation. That is a scoping decision to
-take deliberately rather than discover halfway through.
+frame instead of 219 and around sixty times the computation, or on side-chain centroids as in
+Brinda and Vishveshwara~\cite{brinda}. Either is a scoping decision rather than a quick fix.
 
-\section{A Null Model That Tests the Wrong Hypothesis}
-The first version of the ridge test used uniformly drawn residue sets and produced
-$p = 0.0006$ for participation. Taken at face value that is a strong result, and it is
-reported in the unrestricted column of Table~\ref{tab:ridge}. It is also close to meaningless,
-for the reason Section~\ref{sec:nulls} gives: the ridge is a contiguous region and the
-comparison sets are not, so the test measures contiguity.
+\section{Choosing the Right Null Model}
+The first version of the ridge test used uniformly drawn residue sets and gave $p = 0.0006$
+for participation. That looked like a strong result, and it is reported as the unrestricted
+column of Table~\ref{tab:ridge}, but it mostly reflects the ridge being a contiguous region
+and the comparison sets not being contiguous.
 
-Building the matched null is more work than it first appears. Sampling candidate sets at
-random and keeping the compact ones is prohibitively inefficient, because compact
-eleven-residue sets are rare among uniform draws. Seeding each candidate from a spatial
-neighbourhood with a random radius generates compact sets directly, and ranking $300{,}000$ of
-them by Wasserstein distance against the ridge's own distance signature produces a null whose
-mean separation matches the ridge to within $0.03~\AAA$. The important constraint is that no
-network information may enter candidate generation, or the null would be matched on the thing
-being tested.
+Building the matched null took more work than I expected. Sampling sets uniformly and keeping
+the compact ones is far too inefficient, because compact eleven-residue sets are rare among
+uniform draws. Seeding each candidate from a spatial neighbourhood with a random radius
+generates compact sets directly, and ranking $300{,}000$ of them by Wasserstein distance
+gives a null whose mean separation matches the ridge to within $0.03~\AAA$.
 
 \section{An Unstable Consensus Partition}
 Louvain's stochasticity was handled first by a consensus procedure: run ten seeds, record how
-often each pair of residues lands in the same community, keep pairs co-assigned more than half
-the time and take connected components. On the sparse $\theta = 0.50$ networks this
+often each pair of residues lands in the same community, keep pairs co-assigned more than
+half the time and take connected components. On the sparse $\theta = 0.50$ networks this
 occasionally collapsed the protein into very few communities, and modularity swung between
 0.25 and 0.50 across windows of the same variant. Since participation is computed against the
-partition, that variation would have propagated into the ridge test.
+partition, that variation would have fed straight into the ridge test.
 
-The replacement is to take the highest-modularity partition over the same ten seeds. It is
-deterministic given the graph, cannot collapse the partition, and makes the window-to-window
-variation in Table~\ref{tab:global} a property of the networks rather than of the algorithm.
+Taking the highest-modularity partition over the same ten seeds avoids this. It is
+deterministic given the graph and cannot collapse the partition.
 
 \section{A Threshold That Hid a Result}
-The $\theta = 0.50$ threshold validated in Chapter~\ref{ch:construction} turned out to
-suppress the signal at the mutation sites. Keeping only contacts present for at least half a
-window keeps the permanent contacts, and permanent contacts are precisely the ones a
-conservative substitution does not disturb. The identical degrees reported for residue 99 in
-Section~\ref{sec:mutsites} were therefore a property of the threshold, as
-Section~\ref{sec:localroles} shows. The general lesson is that a threshold chosen for
-robustness of the aggregate can remove the variation a local question depends on.
+The $\theta = 0.50$ threshold validated in Chapter~\ref{ch:construction} suppressed the
+signal at the mutation sites. Keeping only contacts present for at least half a window keeps
+the permanent contacts, and those are the ones a conservative substitution tends not to
+disturb. The identical degrees reported for residue 99 in Section~\ref{sec:mutsites} are a
+property of the threshold, as Section~\ref{sec:localroles} shows.
 
 \section{Dependencies That Remained Open}
 \label{sec:blocked}
-The active-site and NADPH-site residue lists did not arrive, and the shortest-path objective
-is not attempted here. Everything it needs beyond the lists is in place: the networks are
-built, connected and validated, unweighted path computation is settled, and both null models
-are implemented and would transfer unchanged. Given the lists, the analysis is a short
-addition rather than a new phase.
+The active-site and NADPH-site residue lists did not arrive, so the shortest-path objective
+is not attempted. Everything else it needs is in place: the networks are built, connected and
+validated, unweighted path computation is settled, and both null models would transfer
+unchanged. Given the lists it is a short addition rather than a new phase.
 
 The numbering convention of the published ridge list is confirmed as construct numbering
-through the concurrent study~\cite{icbcb}, which resolves the second open dependency carried
-from the first half.
+through the concurrent study~\cite{icbcb}, which closes the second open dependency from the
+first half.
 
-The claim that the ridge residues were originally identified as network hubs, made in an
-earlier draft, is withdrawn. The ridge comes from adaptive-walk convergence, not from network
-centrality. This matters for the circularity argument: the ridge is not circular by
-provenance, which strengthens rather than weakens the case for testing it, and makes the
-negative result in Section~\ref{sec:nosurvive} a genuine test rather than a tautology
-resolved.
+One claim from an earlier draft should be withdrawn. I had written that the ridge residues
+were originally identified as network hubs, which would have made the test circular. They
+were not; the ridge comes from adaptive-walk convergence. The test in
+Section~\ref{sec:nosurvive} is therefore a genuine one rather than a restatement of how the
+set was defined.
 
 %% ===================================================== 5. Experiments
 \chapter{Experiments}
@@ -608,107 +652,74 @@ Before building any network I checked the trajectories were usable, computing ba
 for each variant against frame zero of its own trajectory.
 
 The wild type settles near 0.30~nm from about 20~ns to 320~ns, steps up to roughly 0.42~nm
-between 320 and 400~ns, and holds that for the rest of the run. S99N reaches 0.45~nm by 50~ns,
-overshoots to 0.5~nm until about 150~ns, then stays between 0.35 and 0.45~nm through to 950~ns
-with a late upturn over the final 50~ns. I155L is the least settled, moving between states
-throughout with excursions towards 0.6~nm near 490~ns and again near 700~ns. All three
+between 320 and 400~ns, and holds that for the rest of the run. S99N reaches 0.45~nm by
+50~ns, overshoots to 0.5~nm until about 150~ns, then stays between 0.35 and 0.45~nm through
+to 950~ns with a late upturn over the final 50~ns. I155L is the least settled, moving between
+states throughout with excursions towards 0.6~nm near 490~ns and again near 700~ns. All three
 converge to roughly 0.40 to 0.45~nm after about 400~ns.
 
-Two features matter later: the wild type transition between 320 and 400~ns and the late upturn
-in S99N, both of which reappear independently in Chapter~\ref{ch:construction}. RMSD was
-computed on backbone atoms, since side chain motion is noise when the question is whether the
-structure has plateaued.
+Two features matter later: the wild type transition between 320 and 400~ns and the late
+upturn in S99N. RMSD was computed on backbone atoms, since side-chain motion is noise when
+the question is whether the structure has plateaued.
 
 \section{Windowing and Construction}
 Each trajectory was divided into ten consecutive 100~ns windows, applied identically across
-variants. The first four sit in territory where the trajectories were still settling. They are
-kept because they are informative about equilibration, but they are not strictly equivalent to
-the later windows.
+variants. The first four sit in the region where the trajectories were still settling. They
+are kept, which is a decision with consequences that Section~\ref{sec:limits} returns to.
 
 C$\alpha$ coordinates were extracted once per variant and cached, taking around 140 seconds
 for the 50,001-frame trajectories. Occupancy matrices were computed for all ten windows by
-looping over frames, applying the band and mask, and accumulating, and networks were built
-from these at the chosen threshold. Correlation matrices were computed for the same windows,
-correlation networks built at cutoffs of 0.3 and 0.5, and hybrids from the intersection of
-both criteria.
+looping over frames, applying the band and mask, and accumulating. Correlation matrices were
+computed for the same windows, correlation networks built at cutoffs of 0.3 and 0.5, and
+hybrids from the intersection of both criteria.
 
 \section{Robustness Checks}
-Four checks were run, and they form the bulk of what Chapter~\ref{ch:construction} reports.
+Four checks were run on the construction.
 
 \textbf{Occupancy distribution.} The distribution of non-zero occupancy values was examined
-per variant, to find where the threshold sits relative to the data rather than assuming the
-choice is harmless.
+per variant, to see where the threshold sits relative to the data.
 
 \textbf{Threshold sweep.} The threshold was swept from 0.90 down to 0.25 in steps of 0.05,
 recording edge count, largest connected component, isolated residues, and how many ridge
-residues and mutation sites keep an edge. A network whose properties change smoothly with the
-threshold is one whose topology is not an artefact of the cutoff.
+residues and mutation sites keep an edge.
 
-\textbf{Correlation convergence.} Correlation estimated from molecular dynamics is vulnerable
-to a specific problem: consecutive frames are highly autocorrelated, so a window may hold
+\textbf{Correlation convergence.} Correlation estimated from molecular dynamics has a
+specific vulnerability: consecutive frames are highly autocorrelated, so a window may hold
 thousands of frames while containing far fewer independent samples, and the matrix can look
 confident while being largely noise. Each window was split in half, a matrix computed from
 each half, and the two correlated. Both halves come from the same window, so what differs
-between them is estimation error rather than physics. This was compared against the
-correlation between adjacent windows, which contains estimation error plus real conformational
-change. Because each half holds only half the data the two are not directly comparable, so the
-half-and-half figure was converted to a full-window reliability by the Spearman-Brown relation
-$r_{\mathrm{full}} = 2r/(1+r)$. That gives the value adjacent windows would reach if nothing
-had physically changed, and the shortfall below it measures real change.
+between them is mostly estimation error. This was compared against the correlation between
+adjacent windows, which contains estimation error plus real conformational change. Because
+each half holds only half the data the two are not directly comparable, so the half-and-half
+figure was converted to a full-window reliability by the Spearman-Brown relation
+$r_{\mathrm{full}} = 2r/(1+r)$.
 
 \textbf{Correlation cutoff scan.} Cutoffs from 0.3 to 0.8 were scanned, recording edge count,
-density, mean degree and negatively correlated edges, together with the full distribution of
-correlation values, to find whether any value is distinguished by the data in the way the
-occupancy threshold turned out to be.
+density, mean degree and negatively correlated edges, together with the distribution of
+correlation values.
 
-\section{Diagnostics}
-Two further measurements were made. The first takes the subgraph induced by the eleven ridge
-residues in each window and records its internal edges and largest connected component. The
-second records the degree of each mutation site per window and its neighbours. Both are
-descriptive: a measurement becomes a result only once compared against what randomly chosen
-residues produce, which is the work of Section~\ref{sec:nosurvive}.
+\section{Analysis Runs}
+The thirty cached occupancy matrices were converted into the nonzero-occupancy networks of
+Section~\ref{sec:netdef}, and global properties, Jaccard similarity to wild type and
+per-residue contact turnover were computed for each. Node metrics were computed for all 219
+residues in all thirty networks and averaged over windows.
 
-\section{Reconstruction and Global Properties}
-The thirty cached occupancy matrices were converted into nonzero-occupancy contact networks as
-described in Section~\ref{sec:netdef}, giving ten networks per variant. For each, the mean
-degree, global efficiency, characteristic path length, modularity, edge count, largest
-connected component and isolate count were recorded. The same quantities were recorded for the
-$\theta = 0.50$ networks.
-
-\section{Similarity and Turnover}
-Wild-type-relative Jaccard similarity was computed window by window for all three network
-types, contact, hybrid and DCCM, giving ten values per mutant per type. Per-residue contact
-turnover was computed for both mutants and averaged over windows, then profiled along the
-sequence and summarised over the two segments the concurrent study identifies as hotspots. The
-two mutants' profiles were correlated against each other to test whether the same regions
-reorganise irrespective of which mutation is present.
-
-\section{Node Roles}
-Degree, betweenness, harmonic centrality, $k$-core number, participation coefficient and
-within-module $z$-score were computed for all 219 residues in all thirty networks and averaged
-over windows per variant. The two mutation sites, residues 99 and 155, were then compared
-across variants.
-
-\section{Ridge Tests}
-Both null populations were generated as in Section~\ref{sec:nulls}. Five statistics were
-tested: betweenness, participation, within-module $z$-score and coreness, each taken from the
-wild-type networks, and contact turnover, averaged over the two mutants. Each was compared
-against both nulls.
-
-Two sensitivity analyses followed. The first repeated the participation test under greedy
-modularity maximisation and asynchronous label propagation in place of Louvain, to check
-whether the result depends on how communities are found. The second ran the node-removal
-procedure of Section~\ref{sec:nulls} against 500 sets from each null.
+The ridge tests used the two null populations of Section~\ref{sec:nulls}. Five statistics
+were tested: betweenness, participation, within-module $z$-score and coreness from the
+wild-type networks, and contact turnover averaged over the two mutants. The participation
+test was then repeated under greedy modularity maximisation and asynchronous label
+propagation in place of Louvain, and the node-removal procedure was run against 500 sets from
+each null.
 
 %% ===================================== 6. Results: construction
 \chapter{Results: Network Construction}
 \label{ch:construction}
 
 \section{Summary}
-Table~\ref{tab:main} collects the main quantities. The contrast that organises this chapter is
-between the contact rows and the correlation rows. The contact network moves by nine percent
-across a full microsecond. The correlation network, built from the same trajectories over the
-same windows, moves by a factor of three to four.
+Table~\ref{tab:main} collects the main quantities from this chapter. The contact rows and the
+correlation rows behave very differently: the contact network moves by about nine percent
+across a full microsecond, while the correlation network built from the same trajectories
+over the same windows moves by a factor of three to four.
 
 \begin{table}[htbp]
 \centering
@@ -737,8 +748,8 @@ Degree of residues 99 / 155 & 6 / 7 & 6 / 7 & 6 to 9 \\
 Figure~\ref{fig:occ} shows the occupancy matrices for window one with the distribution of
 non-zero values. The distribution has two sharp modes, one near zero and one near one, each
 holding more than three hundred residue pairs, with a plateau between them containing about
-five pairs per bin. Contacts in this protein are either permanent or effectively absent;
-intermittent contacts barely occur.
+five pairs per bin. Contacts in this protein are either close to permanent or close to
+absent, and intermittent contacts are rare.
 
 \begin{figure}[htbp]
 \centering
@@ -748,16 +759,17 @@ values at right.}
 \label{fig:occ}
 \end{figure}
 
-The threshold therefore cuts through an almost empty region, so the network is robust to it by
-construction rather than because a fortunate value was chosen. That is a stronger position
-than the usual argument from a plateau in the edge count.
+The threshold therefore cuts through an almost empty region, which is why the network is
+robust to it. That is a better argument than the usual appeal to a plateau in the edge count,
+because it says why the plateau exists.
 
-One consequence follows and should be recorded. Because surviving edges nearly all have
-occupancy close to one, the weighted adjacency is close to uniform, so weighted and unweighted
-centralities will agree and must not later be presented as independent measurements. This is
-also why Chapter~\ref{ch:analysis} uses unweighted path measures.
+One consequence should be recorded. Since surviving edges nearly all have occupancy close to
+one, the weighted adjacency is close to uniform, so weighted and unweighted centralities will
+largely agree and should not be presented as independent measurements. This is also why
+Chapter~\ref{ch:analysis} uses unweighted path measures.
 
 \section{The Threshold Does Not Matter Much}
+\label{sec:sweep}
 Figure~\ref{fig:sweep} confirms what the distribution predicts. Across the sweep from 0.25 to
 0.90 the edge count falls smoothly from about 580 to about 400 with no inflection. The giant
 component drifts from roughly 207 down to 180 of 219 nodes, shrinking without collapsing. All
@@ -771,14 +783,14 @@ dashed marks the working value of 0.50, green dotted 0.75.}
 \label{fig:sweep}
 \end{figure}
 
-A threshold of 0.75 is therefore affordable, keeping around 460 edges, a giant component of
+A threshold of 0.75 would also be affordable, keeping around 460 edges, a giant component of
 189 to 203 and the full ridge. All results in this chapter were produced at 0.50.
-Section~\ref{sec:netdef} describes the different choice made for the second half and why.
 
 \section{The Contact Network Is Stable and Agrees with RMSD}
-Edge counts stay within 511 to 557 for every variant and window, a range of about nine percent
-(Figure~\ref{fig:stab}). A measurement that wandered by a factor of two within a single
-trajectory could not support any comparison between variants.
+Edge counts stay within 511 to 557 for every variant and window, a range of about nine
+percent (Figure~\ref{fig:stab}). A measurement that wandered by a factor of two within a
+single trajectory could not support any comparison between variants, so this is a
+precondition for the rest of the project rather than a finding on its own.
 
 \begin{figure}[htbp]
 \centering
@@ -790,16 +802,15 @@ trajectory could not support any comparison between variants.
 The wild type drifts upward from 511 to about 548 edges. S99N is flat through the middle and
 drops from 533 to 518 in the final window. I155L climbs from 513 to 547.
 
-The wild type drift coincides with the RMSD step between 320 and 400~ns: the structure settles
-into a more compact state and picks up persistent contacts. The S99N drop coincides with the
-late RMSD upturn over the final 50~ns. These agreements matter because the two measurements
-share no arithmetic. RMSD is geometric and computed from backbone coordinates against a
-reference; edge count is topological and computed from a thresholded contact criterion. When
-both flag the same fifty nanoseconds, that is a property of the trajectory rather than of
-either method.
+The wild-type drift coincides with the RMSD step between 320 and 400~ns, and the S99N drop
+coincides with the late RMSD upturn over the final 50~ns. These agreements are worth noting
+because the two measurements share no arithmetic. RMSD is geometric and computed from
+backbone coordinates against a reference; edge count is topological and computed from a
+thresholded contact criterion. When both flag the same fifty nanoseconds, that is more likely
+a property of the trajectory than of either method.
 
-Between four and twenty residues are isolated at any time, which is expected rather than a
-problem, for the reasons given in Chapter~4.
+Between four and twenty residues are isolated at any time, for the reasons given in
+Chapter~4.
 
 \section{The Correlation Matrix Converges}
 Within a window, the two halves give matrices agreeing at $r = 0.77$ for wild type, 0.86 for
@@ -815,23 +826,24 @@ between adjacent windows.}
 \end{figure}
 
 Those reliabilities are what adjacent windows would reach if nothing had changed physically.
-Observed adjacent-window correlations sit below them, and the shortfall measures real
-conformational change: about 0.05 for wild type, 0.06 for S99N and 0.15 for I155L. I155L moves
-roughly three times as much between windows as either other variant.
+Observed adjacent-window correlations sit below them, and the shortfall is about 0.05 for
+wild type, 0.06 for S99N and 0.15 for I155L, which suggests I155L moves roughly three times
+as much between windows as either other variant. That is consistent with two other
+observations: I155L has the widest spread of correlation values and the least settled RMSD.
 
-That is a result rather than a formality, and it is the third independent indication of the
-same thing. I155L also has the widest spread of correlation values, is the only variant whose
-mutation site degrees change, and has the least settled RMSD.
+This estimate should be treated with some caution. The split is contiguous, so slow drift
+within a window depresses the half-and-half figure and mixes estimation error with real
+change. The Spearman-Brown correction also assumes the two halves are equivalent
+measurements of the same thing, which is exactly what a drifting trajectory violates, so the
+corrected reliabilities are an approximation rather than a clean convergence test. A split
+interleaving blocks of about one nanosecond would separate estimation error from real change
+properly, and would be the right way to redo this. Splitting on alternate frames would be
+wrong in the other direction, since consecutive frames are nearly identical and would report
+almost perfect reliability regardless.
 
-One caveat applies. The split is contiguous, so slow drift within a window depresses the
-half-and-half figure and mixes estimation error with real change, making the reliability
-estimates conservative. A split interleaving blocks of about one nanosecond would separate the
-two properly. Splitting on alternate frames would be wrong in the other direction, since
-consecutive frames are nearly identical and would report almost perfect reliability regardless.
-
-A reliability of 0.87 to 0.92 means roughly a tenth of the matrix structure does not
-reproduce. Broad block structure survives that comfortably; individual values near a cutoff do
-not, which is the subject of the next section.
+Taken at face value, a reliability of 0.87 to 0.92 means roughly a tenth of the matrix
+structure does not reproduce. Broad block structure survives that; individual values near a
+cutoff do not, which is the subject of the next section.
 
 \section{The Correlation Network Does Not Converge}
 \label{sec:dccmfail}
@@ -847,68 +859,59 @@ trajectories.
 \label{fig:dccmstab}
 \end{figure}
 
-These findings look contradictory and are not. The correlation distribution is a single smooth
-unimodal hill centred near zero, with no gap, no second mode and no natural break. A cutoff at
-0.3 passes through its dense shoulder, where several hundred pairs sit in every bin, so a
-small and physically unremarkable shift in overall coupling moves thousands of pairs across
-the line. The instability lies in the sensitivity of the edge count to the cutoff, not in the
-variance of the correlations.
+These two findings look contradictory but are not. The correlation distribution is a single
+smooth unimodal hill centred near zero, with no gap and no natural break. A cutoff at 0.3
+passes through its dense shoulder, where several hundred pairs sit in every bin, so a small
+and physically unremarkable shift in overall coupling moves thousands of pairs across the
+line. The variance is in the edge count's sensitivity to the cutoff, not in the correlations
+themselves.
 
-The contrast with the occupancy case is exact. Occupancy is bimodal, so its threshold sits in
-an empty valley and the network is robust. Correlation is unimodal, so its cutoff sits in
-crowded territory and the network is fragile. The same operation on two differently shaped
-distributions gives opposite outcomes.
+The contrast with occupancy is direct. Occupancy is bimodal, so its threshold sits in an
+empty valley and the network is robust to it. Correlation is unimodal, so its cutoff sits in
+crowded territory and the network is not.
 
-This is a diagnosis rather than a failure, and it suggests three remedies in increasing order
-of defensibility: fix the edge density by taking the strongest $N$ edges per window so that
-every graph is the same size; abandon thresholding and run weighted measures directly on
-$|R|$; or adopt the arrangement of Sethi and colleagues~\cite{sethi} in which contacts
-determine the edge set and correlation only the weight, which is what the hybrid already does.
+There are three ways to deal with this, in increasing order of defensibility: fix the edge
+density by taking the strongest $N$ edges per window so every graph is the same size; drop
+thresholding and run weighted measures directly on $|R|$; or use the arrangement of Sethi and
+colleagues~\cite{sethi} in which contacts determine the edge set and correlation only the
+weight, which is what the hybrid already does.
 
 \section{The Hybrid Is Mostly Contacts}
 In window five the occupancy networks have 545, 530 and 520 edges, the correlation networks
-3,823, 2,377 and 6,044, and the hybrids 455, 462 and 440. The comparison that matters is
-between S99N and I155L: their correlation networks differ by a factor of 2.5 and their hybrids
-by under five percent, so the instability does not propagate.
+3,823, 2,377 and 6,044, and the hybrids 455, 462 and 440. The useful comparison is between
+S99N and I155L: their correlation networks differ by a factor of 2.5 and their hybrids by
+under five percent, so the correlation instability does not propagate into the hybrid.
 
-The hybrid retains 83 to 87 percent of contact edges at $\theta = 0.50$, meaning the
-correlation criterion removes very little. That is unsurprising once stated, since residues
-held between 4 and $8~\AAA$ for an entire window are mechanically coupled almost by
-definition. Measured against the $\theta = 0.75$ contact network, which is the more honest
-comparison because the hybrid uses $\theta_h = 0.75$, the correlation filter removes about
-three percent.
+The hybrid retains 83 to 87 percent of contact edges at $\theta = 0.50$, so the correlation
+criterion removes very little. That is unsurprising, since residues held between 4 and
+$8~\AAA$ for an entire window are mechanically coupled almost by definition. Measured against
+the $\theta = 0.75$ contact network, which is the fairer comparison because the hybrid uses
+$\theta_h = 0.75$, the correlation filter removes about three percent.
 
-The honest consequence is that the hybrid is not an independent line of evidence. It is close
-to the occupancy network with its edges reweighted, and presenting it as a third corroborating
-network would overstate what it contributes. Its value is that it is the construction closest
-to the established method.
+So the hybrid is not an independent line of evidence. It is close to the occupancy network
+with its edges reweighted, and treating it as a third corroborating network would overstate
+what it adds. Its value is that it is the construction closest to the established method.
 
 \section{The Ridge Forms a Persistent Cluster}
 \label{sec:ridgecluster}
 The eleven ridge residues form nine internal edges with a largest connected component of
 eight, in nearly every window of every variant. Wild type and S99N are identical throughout;
 I155L drops to eight edges and seven residues in four of the ten windows. The ridge is
-therefore neither eleven scattered residues nor a clique, but a connected core of eight with a
-consistent satellite. The invariance across variants is the substantive observation: whatever
-the ridge is structurally, neither mutation disturbs it.
+neither eleven scattered residues nor a clique, but a connected core of eight with a
+consistent satellite, and neither mutation disturbs it.
 
-This is not yet evidence that the ridge is special. Finding a group of residues clustered and
-central says nothing until it is compared against what comparable residue sets produce, and
-the obvious comparison does not work. Drawing the sets uniformly would give a significant
-result that means little, since the ridge is a contiguous region of the structure and
-uniformly drawn sets are not. The null must be matched on the ridge's geometry, so that the
-only thing distinguishing it is where its residues sit rather than how compact they are.
-Section~\ref{sec:nosurvive} carries that out.
-
-The claim available on this evidence alone is that the ridge behaves as a coherent structural
-unit, not that it is special.
+This is not yet evidence that the ridge is special. A group of residues being clustered and
+reasonably central says nothing until it is compared against what comparable residue sets
+produce, and the obvious comparison does not work. Drawing sets uniformly would give a
+significant result that means little, since the ridge is a contiguous region and uniformly
+drawn sets are not. Section~\ref{sec:nosurvive} does the comparison properly.
 
 \section{The Mutation Sites}
 \label{sec:mutsites}
 Residue 99 has degree six in both wild type and S99N in all ten windows, and residue 155 has
 degree seven in both. The values are identical rather than merely similar. I155L is the only
-variant where anything moves, with both sites climbing to eight or nine after about the fourth
-window (Figure~\ref{fig:mutdeg}).
+variant where anything moves, with both sites climbing to eight or nine after about the
+fourth window (Figure~\ref{fig:mutdeg}).
 
 \begin{figure}[htbp]
 \centering
@@ -918,55 +921,60 @@ S99N traces coincide exactly.}
 \label{fig:mutdeg}
 \end{figure}
 
-It would be easy to dismiss this as an artefact of coarse-graining, on the grounds that
-swapping a serine hydroxyl for an asparagine amide does not move the C$\alpha$. That reasoning
-would apply to a coarse-grained simulation, and these were all-atom. The asparagine side chain
-was present for the entire microsecond, packing against its neighbours and exerting force on
-the backbone, and the reduction happened afterwards at analysis. The C$\alpha$ positions were
-free to respond.
+The obvious objection is that this is an artefact of coarse-graining, since swapping a serine
+hydroxyl for an asparagine amide need not move the C$\alpha$. That objection would hold for a
+coarse-grained simulation, but these were all-atom, with the asparagine side chain present
+for the entire microsecond and the reduction to C$\alpha$ done afterwards at analysis.
 
-Read directly, this would say that S99N is locally silent at the backbone level. That reading
-is wrong, and Section~\ref{sec:localroles} shows why: the identical degrees are an artefact of
-the $\theta = 0.50$ threshold rather than of coarse-graining. The threshold keeps only
-contacts present for more than half a window, and those are precisely the contacts a
-conservative substitution leaves alone.
+It is still not safe to read S99N as locally silent at the backbone level, and
+Section~\ref{sec:localroles} shows why: the identical degrees come from the $\theta = 0.50$
+threshold rather than from coarse-graining. The threshold keeps only contacts present for
+more than half a window, which are the contacts a conservative substitution is least likely
+to disturb.
 
-I155L differs because isoleucine to leucine changes side chain branching rather than
-chemistry, repacking the local backbone so the C$\alpha$ genuinely moves. The timing follows
-the RMSD excursions near 490 and 700~ns.
+I155L is different, and the timing of the change follows the RMSD excursions near 490 and
+700~ns. Isoleucine to leucine changes side-chain branching while leaving the chemistry much
+the same, so local repacking moving the C$\alpha$ is a plausible explanation, but a C$\alpha$
+network cannot confirm that and I have not done the side-chain analysis that would.
 
 %% ===================================== 7. Results: analysis
 \chapter{Results: Network Analysis}
 \label{ch:analysis}
 
 \section{Global Organisation Is Conserved}
-Table~\ref{tab:global} gives the global properties averaged over the ten windows. Across the
-three variants the mean degree spans 9.04 to 9.74, global efficiency 0.313 to 0.322,
-characteristic path length 3.79 to 3.89 and modularity 0.652 to 0.663. Every contact network
-over every window is connected, in all three variants. The $\theta = 0.50$ construction gives
-the same picture at lower density.
+Table~\ref{tab:global} gives the global properties averaged over the ten windows, with the
+window-to-window range alongside each mean. Across the three variants the mean degree spans
+9.04 to 9.74, global efficiency 0.313 to 0.322, characteristic path length 3.79 to 3.89 and
+modularity 0.652 to 0.663. Every contact network over every window is connected. The
+$\theta = 0.50$ construction gives the same picture at lower density.
+
+The ranges matter for reading the means. Between-variant differences are of the same order as
+within-variant variation across windows: I155L has the highest mean degree at 9.74, but its
+windows run from 8.82 to 10.4, which overlaps the wild-type range of 8.92 to 9.61. None of
+these global differences should be read as a variant effect.
 
 \begin{table}[htbp]
 \centering
-\caption{Global contact-network properties averaged over ten 100~ns windows. The upper block
-uses the nonzero-occupancy construction of Section~\ref{sec:netdef}, the lower the
-$\theta = 0.50$ construction of Chapter~\ref{ch:construction}. Path length for the lower block
-is taken over the largest connected component.}
+\caption{Global contact-network properties over ten 100~ns windows, given as mean with the
+window range in brackets. The upper block uses the nonzero-occupancy construction of
+Section~\ref{sec:netdef}, the lower the $\theta = 0.50$ construction of
+Chapter~\ref{ch:construction}, whose path length is taken over the largest connected
+component.}
 \label{tab:global}
-\small
-\begin{tabular}{llrrrr}
+\scriptsize
+\begin{tabular}{llllll}
 \toprule
 Construction & Variant & Mean degree & Efficiency & Path length & Modularity \\
 \midrule
 \multirow{3}{*}{Nonzero occupancy}
-  & WT    & 9.28 & 0.315 & 3.88 & 0.663 \\
-  & S99N  & 9.04 & 0.313 & 3.89 & 0.652 \\
-  & I155L & 9.74 & 0.322 & 3.79 & 0.660 \\
+  & WT    & 9.28 [8.92--9.61] & 0.315 [0.309--0.322] & 3.88 [3.78--3.98] & 0.663 [0.654--0.673] \\
+  & S99N  & 9.04 [8.46--9.57] & 0.313 [0.304--0.320] & 3.89 [3.80--4.04] & 0.652 [0.648--0.658] \\
+  & I155L & 9.74 [8.82--10.4] & 0.322 [0.308--0.332] & 3.79 [3.65--3.98] & 0.660 [0.646--0.668] \\
 \midrule
 \multirow{3}{*}{$\theta = 0.50$}
-  & WT    & 4.90 & 0.214 & 5.48 & 0.675 \\
-  & S99N  & 4.81 & 0.210 & 5.50 & 0.665 \\
-  & I155L & 4.82 & 0.208 & 5.51 & 0.678 \\
+  & WT    & 4.90 [4.67--5.09] & 0.214 [0.194--0.221] & 5.48 [5.31--5.64] & 0.675 [0.665--0.688] \\
+  & S99N  & 4.81 [4.73--4.89] & 0.210 [0.204--0.215] & 5.50 [5.36--5.64] & 0.665 [0.656--0.673] \\
+  & I155L & 4.82 [4.67--5.00] & 0.208 [0.202--0.216] & 5.51 [5.21--5.72] & 0.678 [0.670--0.684] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -974,16 +982,15 @@ Construction & Variant & Mean degree & Efficiency & Path length & Modularity \\
 These values sit close to those reported for the same three genotypes in the concurrent
 study~\cite{icbcb}, which gives efficiencies of 0.332 to 0.336, path lengths of 3.70 to 3.75
 and modularities of 0.649 to 0.651. The mean degree there is higher, 12.99 to 13.43 against
-9.04 to 9.74 here. The difference is a construction difference rather than a disagreement: the
-networks here impose a $4.0~\AAA$ lower bound on the contact band, which removes the closest
-pairs, and the two studies build their 219-residue constructs separately. That the three
-scale-free quantities agree while the density differs is the expected signature of such a
-difference.
+9.04 to 9.74 here. This is a construction difference rather than a disagreement: the networks
+here impose a $4.0~\AAA$ lower bound on the contact band, which removes the closest pairs,
+and the two studies built their 219-residue constructs separately. Efficiency, path length
+and modularity are normalised or scale-free in a way mean degree is not, so agreeing on those
+three while differing in density is what a density difference should look like.
 
-The reading is the same either way. Resistance mutations do not reorganise the fold at the
-level these measures see. A single substitution changes the global architecture of the contact
-network very little, which is what the viability of resistant parasites would lead one to
-expect, and which makes the local questions the interesting ones.
+Either way the reading is the same. Resistance mutations do not reorganise the fold at the
+level these measures see, which is consistent with resistant parasites remaining viable, and
+which is what makes the local questions the interesting ones.
 
 \section{Conservation Is Not Uniformity}
 \begin{figure}[htbp]
@@ -991,53 +998,55 @@ expect, and which makes the local questions the interesting ones.
 \includegraphics[width=\textwidth]{14_global/global_conservation.png}
 \caption{Global conservation and local reorganisation. (A) Wild-type-relative Jaccard
 similarity by network type, averaged over ten windows, with standard deviations. (B)
-Per-residue wild-type-relative contact turnover along the sequence; shaded bands mark residues
-16--27 and 66--90. (C) Mean degree across the ten windows.}
+Per-residue wild-type-relative contact turnover along the sequence; shaded bands mark
+residues 16--27 and 66--90. (C) Mean degree across the ten windows.}
 \label{fig:globalfig}
 \end{figure}
 
-Figure~\ref{fig:globalfig}A shows that conserved global properties coexist with substantial
-edge-level change. Wild-type-relative Jaccard similarity is 0.705 for S99N and 0.670 for I155L
-in the contact networks, 0.801 and 0.769 in the hybrid networks, and 0.332 and 0.326 in the
-DCCM networks. Roughly three contact edges in ten differ from wild type in a network whose
-mean degree, efficiency, path length and modularity are all but unchanged.
+Conserved global properties coexist with a lot of edge-level change
+(Figure~\ref{fig:globalfig}A). Wild-type-relative Jaccard similarity is $0.705 \pm 0.032$ for
+S99N and $0.670 \pm 0.055$ for I155L in the contact networks, $0.801 \pm 0.054$ and
+$0.769 \pm 0.081$ in the hybrid networks, and $0.332 \pm 0.070$ and $0.326 \pm 0.073$ in the
+DCCM networks, quoted as mean and standard deviation over the ten windows. So about three
+contact edges in ten differ from wild type in a network whose mean degree, efficiency, path
+length and modularity are all but unchanged.
 
-The ordering across network types matters and reproduces the concurrent study exactly: hybrid
-highest, contact intermediate, DCCM far lowest. The DCCM figure is the instability of
-Section~\ref{sec:dccmfail} showing up in a new form. A correlation network is built by
-thresholding a unimodal distribution with no natural break, so a small shift in overall
-coupling moves thousands of pairs across the line; two thirds of the edges differing between
-variants is what that looks like when the comparison is between variants rather than between
-windows. The hybrid, which requires an edge to satisfy both a contact and a correlation
-criterion, is the most conserved of the three, because the contact criterion does most of the
-work.
+The ordering across network types reproduces the concurrent study: hybrid highest, contact
+intermediate, DCCM far lowest. The DCCM figure is the instability of
+Section~\ref{sec:dccmfail} appearing in a different comparison. Thresholding a unimodal
+distribution with no natural break means a small shift in overall coupling moves thousands of
+pairs across the line, and two thirds of edges differing between variants is what that looks
+like when the comparison is between variants rather than between windows. The hybrid requires
+an edge to satisfy both criteria and is the most conserved of the three, because the contact
+criterion does most of the work.
 
-Figure~\ref{fig:globalfig}B localises the change. Turnover is not spread evenly: it
-concentrates in two segments. Over residues 16--27 the mean turnover is 0.628 in S99N and
-0.722 in I155L, and over residues 66--90 it is 0.605 and 0.520, against protein-wide means of
-0.268 and 0.301. Both segments reach roughly twice the background in both mutants. These are
-the same two segments the concurrent study identifies as recurrent turnover hotspots across
-all eight of its resistant genotypes, recovered here independently from two of them.
+Figure~\ref{fig:globalfig}B localises the change. Turnover concentrates in two segments. Over
+residues 16--27 the mean turnover is 0.628 in S99N and 0.722 in I155L, and over residues
+66--90 it is 0.605 and 0.520, against protein-wide means of 0.268 and 0.301. Both segments
+reach roughly twice the background in both mutants, and they are the same two segments the
+concurrent study identifies as recurrent turnover hotspots across all eight of its resistant
+genotypes.
 
 The two mutants' turnover profiles correlate at $r = 0.895$, within the range of 0.78 to 0.91
-reported there. Two different substitutions drive reorganisation in the same places. That
-points to regions of the structure that are intrinsically prone to rearrange rather than to a
-response specific to either mutation.
+reported there. Two different substitutions drive reorganisation in the same places, which
+points to regions that are intrinsically prone to rearrange rather than to a response
+specific to either mutation. With only two mutants here I cannot separate that from the
+possibility that both mutations happen to act on the same loops.
 
 \section{Local Roles at the Mutation Sites}
 \label{sec:localroles}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{15_local/mutation_site_roles.png}
-\caption{Window-averaged network roles of the two mutation sites, residues 99 and 155, in each
-variant, on the nonzero-occupancy networks.}
+\caption{Window-averaged network roles of the two mutation sites, residues 99 and 155, in
+each variant, on the nonzero-occupancy networks.}
 \label{fig:localfig}
 \end{figure}
 
 Figure~\ref{fig:localfig} and Table~\ref{tab:sites} give the roles of the two mutation sites.
-Residue 99 loses degree in S99N, from 11.8 to 10.1, and its within-module $z$-score falls from
-0.72 to 0.13, while its participation rises slightly from 0.435 to 0.468. Residue 155 in I155L
-gains degree, from 10.3 to 11.5, with participation essentially unchanged.
+Residue 99 loses degree in S99N, from 11.8 to 10.1, and its within-module $z$-score falls
+from 0.72 to 0.13, while its participation rises slightly from 0.435 to 0.468. Residue 155 in
+I155L gains degree, from 10.3 to 11.5, with participation essentially unchanged.
 
 \begin{table}[htbp]
 \centering
@@ -1062,50 +1071,44 @@ Site & Variant & Degree & Coreness & Participation & Within-module $z$ & Between
 \end{tabular}
 \end{table}
 
-Two observations follow, and the second corrects Section~\ref{sec:mutsites}.
-
 The direction of change at the mutated site, lower coreness and higher participation, matches
-the pattern the concurrent study reports across its fourteen genotype--site comparisons. A
-residue carrying a substitution tends to become less of a local hub and more of a connector
-between modules. With two mutated sites rather than fourteen this is a consistency check
-rather than independent evidence, and the mutation-load correlations that study reports cannot
-be attempted here: with three genotypes the mutation load takes only two values, and no rank
-correlation on three points can reach significance.
+the pattern the concurrent study reports across its fourteen genotype--site comparisons. With
+two mutated sites rather than fourteen this is a consistency check rather than independent
+evidence. The mutation-load correlations that study reports cannot be attempted here at all:
+with three genotypes the mutation load takes only two values, and no rank correlation on
+three points can reach significance.
 
-The correction concerns S99N. Section~\ref{sec:mutsites} found residue 99 to have degree six
-in both wild type and S99N in every window, identical rather than merely similar. That was an
-artefact of the $\theta = 0.50$ threshold. On the full contact set the degree falls from 11.8
-to 10.1 and the within-module $z$-score drops by a factor of five. The substitution does
-rearrange its neighbourhood; thresholding at half-window occupancy retained only the permanent
-contacts, which are the ones that do not change, and discarded the intermittent ones, which
-are the ones that do. Any reading of S99N as locally silent at the backbone level should be
-withdrawn.
+The more important point is that this corrects Section~\ref{sec:mutsites}. There, residue 99
+had degree six in both wild type and S99N in every window. That was a property of the
+$\theta = 0.50$ threshold. On the full contact set the degree falls from 11.8 to 10.1 and the
+within-module $z$-score drops by a factor of five, so the substitution does rearrange its
+neighbourhood. Thresholding at half-window occupancy kept the permanent contacts, which do
+not change, and discarded the intermittent ones, which do. Any reading of S99N as locally
+silent at the backbone level should be withdrawn.
 
 \section{The Ridge Is Compact}
 On the nonzero-occupancy networks the eleven ridge residues form 10 to 12 internal edges with
-a largest connected component of eight, in every window of every variant. The invariance noted
-in Section~\ref{sec:ridgecluster} holds on the denser construction: neither mutation disturbs
-the ridge's internal structure.
+a largest connected component of eight, in every window of every variant, so the invariance
+from Section~\ref{sec:ridgecluster} holds on the denser construction too.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.52\textwidth]{16_ridge/spatial_matching.png}
-\caption{Mean pairwise C$\alpha$ separation for the ridge, for the $10{,}000$ spatially matched
-sets and for $2{,}000$ unrestricted sets.}
+\caption{Mean pairwise C$\alpha$ separation for the ridge, for the $10{,}000$ spatially
+matched sets and for $2{,}000$ unrestricted sets.}
 \label{fig:matching}
 \end{figure}
 
-Figure~\ref{fig:matching} states the fact that governs the next section. The ridge's mean
-pairwise C$\alpha$ separation is $13.71~\AAA$. Eleven residues drawn at random from the
-protein average $24.26~\AAA$. The ridge is not a scattered set of residues; it is a compact
-region of the structure, occupying roughly half the spatial extent of an arbitrary group of
-the same size.
+Figure~\ref{fig:matching} gives the fact that governs the next section. The ridge's mean
+pairwise C$\alpha$ separation is $13.71~\AAA$, while eleven residues drawn at random from the
+protein average $24.26~\AAA$. The ridge is a compact region of the structure, occupying
+roughly half the spatial extent of an arbitrary group of the same size.
 
-Compactness is not incidental to the network statistics. Residues close together in space
-share neighbours, sit in the same or adjacent communities, and have correlated centralities.
-Any comparison against scattered sets therefore measures compactness as much as anything
-specific to the ridge. The spatially matched null exists to separate the two, and it succeeds:
-the matched sets average $13.68~\AAA$ against the ridge's $13.71~\AAA$.
+That compactness is not incidental to the network statistics. Residues close together in
+space share neighbours, tend to fall in the same or adjacent communities, and have correlated
+centralities. A comparison against scattered sets therefore measures compactness as much as
+anything specific to the ridge. The matched null exists to separate the two, and on mean
+separation it does: the matched sets average $13.68~\AAA$ against the ridge's $13.71~\AAA$.
 
 \section{The Ridge Signature Does Not Survive Spatial Matching}
 \label{sec:nosurvive}
@@ -1114,19 +1117,19 @@ the matched sets average $13.68~\AAA$ against the ridge's $13.71~\AAA$.
 \includegraphics[width=\textwidth]{16_ridge/ridge_null_models.png}
 \caption{Ridge network properties against both null models. (A) Participation coefficient and
 (B) wild-type-relative contact turnover, against $10{,}000$ unrestricted and $10{,}000$
-spatially matched eleven-residue sets. (C) Empirical $p$ for the participation test under three
-community-detection methods, log scale, with $p = 0.05$ marked. (D) Node-removal efficiency AUC
-against 500 sets from each null under identical degree-ordered removal.}
+spatially matched eleven-residue sets. (C) Empirical $p$ for the participation test under
+three community-detection methods, log scale, with $p = 0.05$ marked. (D) Node-removal
+efficiency AUC against 500 sets from each null under identical degree-ordered removal.}
 \label{fig:ridgefig}
 \end{figure}
 
-Table~\ref{tab:ridge} and Figure~\ref{fig:ridgefig} give the result the project exists to
-establish.
+Table~\ref{tab:ridge} and Figure~\ref{fig:ridgefig} give the main result.
 
 \begin{table}[htbp]
 \centering
 \caption{Ridge network properties against both null models. Each $p$ is a two-sided empirical
-test against $10{,}000$ eleven-residue sets.}
+test against $10{,}000$ eleven-residue sets. Values below 0.05 are marked, but see the text
+on multiple testing.}
 \label{tab:ridge}
 \small
 \begin{tabular}{lrrrrr}
@@ -1142,135 +1145,170 @@ Coreness                  & \phantom{$-$}5.6909 & 5.5265 & 0.4725 & 5.6695 & 0.9
 \end{tabular}
 \end{table}
 
-Against unrestricted sets the ridge looks distinctive in exactly the way the compensation
-hypothesis would predict. Its participation coefficient is 0.505 against a null mean of 0.316,
-$p = 0.0006$: the ridge residues bridge communities far more than arbitrary residues do, which
-is what a set of connectors between functional regions should look like. Its contact turnover
-is 0.143 against 0.293, $p = 0.012$: the ridge reorganises less than the protein at large when
-a resistance mutation is introduced, which is what a stable scaffold should look like.
-Betweenness, within-module $z$-score and coreness show nothing under this null.
+Against unrestricted sets the ridge looks distinctive in the way the compensation hypothesis
+would predict. Participation is 0.505 against a null mean of 0.316, $p = 0.0006$, so the
+ridge residues bridge communities more than arbitrary residues do. Contact turnover is 0.143
+against 0.293, $p = 0.012$, so the ridge reorganises less than the protein at large when a
+resistance mutation is introduced. Betweenness, within-module $z$-score and coreness show
+nothing under this null.
 
-Against spatially matched sets the picture changes. The turnover effect disappears entirely,
-$p = 0.21$. Compact regions of this protein reorganise less than scattered residue sets do,
-and once that is controlled for the ridge is unremarkable. The participation effect weakens by
-more than an order of magnitude in significance, from $p = 0.0006$ to $p = 0.0358$, surviving
-only marginally. The within-module $z$-score becomes nominally significant under matching,
-$p = 0.0379$, in the negative direction: the ridge residues are slightly weaker hubs within
-their own modules than comparable compact sets. That is the opposite of what the compensation
-reading would want, and at this magnitude is better treated as noise than as a finding.
+Against spatially matched sets the picture changes. Turnover goes to $p = 0.21$, so compact
+regions of this protein reorganise less than scattered residue sets do and the ridge is
+unremarkable among them. Participation weakens from $p = 0.0006$ to $p = 0.0358$.
+Within-module $z$-score moves the other way, from $p = 0.15$ to $p = 0.0379$, in the negative
+direction: the ridge residues are slightly weaker hubs within their own modules than
+comparable compact sets.
 
-Figure~\ref{fig:ridgefig}C tests whether the surviving participation result depends on how
-communities are found. It does. Under Louvain the ridge's participation is enriched against
-both nulls, $p = 0.0004$ unrestricted and $p = 0.0094$ matched. Under greedy modularity
+So two of the five metrics have nominal $p$ below 0.05 after matching, not one. Neither is
+strong evidence. Five metrics were tested against each null, and no multiple-comparison
+correction was applied, so $p = 0.036$ and $p = 0.038$ should be read as borderline at best;
+a Holm or Benjamini--Hochberg adjustment across the five would push both above 0.05.
+Section~\ref{sec:limits} returns to this. The within-module $z$-score result also points
+away from the compensation reading rather than towards it, since a connector set would be
+expected to have low $z$ and high participation together, not low $z$ as its only surviving
+signal.
+
+Figure~\ref{fig:ridgefig}C asks whether the participation result depends on how communities
+are found, and it does. Under Louvain the ridge's participation is enriched against both
+nulls, $p = 0.0004$ unrestricted and $p = 0.0094$ matched. Under greedy modularity
 maximisation, which resolves the protein into three communities rather than seven, neither
-test approaches significance, $p = 0.31$ and $p = 0.72$. Under label propagation neither does,
-$p = 0.79$ and $p = 0.90$. One method of three supports enrichment after matching. A result
-that holds under one community-detection algorithm and vanishes under two others is not a
-result about the protein.
+test is close to significant, $p = 0.31$ and $p = 0.72$. Under label propagation neither is,
+$p = 0.79$ and $p = 0.90$. Only one method of three supports enrichment after matching, and a
+result that depends on which community-detection algorithm is used is hard to attribute to
+the protein.
 
-Figure~\ref{fig:ridgefig}D closes the argument from a different direction. Removing the eleven
-ridge residues in descending degree order and integrating global efficiency over the removal
-gives an AUC of 0.3135. Spatially matched sets average 0.3143 ($p = 0.52$) and unrestricted
-sets 0.3146 ($p = 0.23$). Removing the ridge degrades communication no more than removing a
-comparable set of residues. The ridge is not a bottleneck.
+Figure~\ref{fig:ridgefig}D approaches it differently. Removing the eleven ridge residues in
+descending degree order and integrating global efficiency over the removal gives an AUC of
+0.3135. Spatially matched sets average 0.3143 ($p = 0.52$) and unrestricted sets 0.3146
+($p = 0.23$). Removing the ridge degrades communication no more than removing a comparable
+set, so there is no evidence here that it acts as a bottleneck.
+
+\section{Limitations}
+\label{sec:limits}
+Four limitations bear directly on how much weight the previous section can carry.
+
+\textbf{Multiple testing.} Five metrics were tested against two nulls, and the participation
+test was then repeated under three community-detection methods, so a fair number of
+hypotheses were examined. The $p$-values in Table~\ref{tab:ridge} are uncorrected. The two
+nominally significant matched results, 0.0358 and 0.0379, would not survive a Holm
+correction across five tests, and I have not run one. This does not affect the conclusion,
+which is negative, but it means the participation result should not be reported as
+significant-after-matching without that correction.
+
+\textbf{Equilibration.} Section~5.2 keeps all ten windows, including the first four, which
+sit where the trajectories were still settling, and every number in this chapter averages
+over all ten. The right check is to repeat the analysis on windows 5--10 alone and see
+whether the global conservation, the turnover correlation and the ridge result hold. I did
+not run it. The direction of any bias is not obvious: the early windows should add
+variability rather than a systematic shift, and Table~\ref{tab:global} shows the
+window-to-window ranges are modest, but that is an argument for the check being worth running
+rather than a substitute for it.
+
+\textbf{What the matched null controls.} The matching criterion is the distribution of the 55
+pairwise C$\alpha$ distances, which fixes how spread out a set is but not its shape. Two sets
+can share a distance distribution and still be arranged differently, for instance one roughly
+spherical and one elongated along a helix. Since the statistics being tested depend mainly on
+how many neighbours a set's residues share, and that is driven mostly by spread, the
+criterion is a reasonable choice. But it does not control shape, secondary-structure
+composition, or burial, any of which could plausibly affect participation. I also have not
+checked how sensitive the result is to the matching tolerance, that is, to keeping the
+closest $10{,}000$ candidates rather than a tighter or looser set.
+
+\textbf{Three variants.} Everything here rests on one wild type and two single mutants. The
+concurrent study's nine genotypes allow trends with mutation load that three cannot, and
+several comparisons in this chapter are consistency checks against that study rather than
+independent confirmations.
 
 \section{What This Does and Does Not Show}
-The honest summary is that the apparent network signature of the latent compensatory ridge is
-largely an effect of its spatial compactness. Of five statistics, one survives spatial
-matching at conventional significance, and that one survives under only one of three
-community-detection methods. Node removal shows nothing. The strong result against
-unrestricted sets is real but tests the wrong hypothesis: it establishes that the ridge
-differs from an arbitrary scattering of residues, which follows from its being a contiguous
-region.
+The apparent network signature of the latent compensatory ridge is largely explained by its
+spatial compactness. Of five statistics, two have nominal $p$ below 0.05 after matching,
+neither convincingly given the number of tests, and the stronger of the two depends on the
+community-detection method. Node removal shows nothing. The result against unrestricted sets
+is real but answers a different question: it establishes that the ridge differs from an
+arbitrary scattering of residues, which follows from the ridge being a contiguous region.
 
-This is a negative result about the network evidence, not about the ridge. Three things it
-does not establish are worth separating out.
+Three things this does not establish are worth separating.
 
 It does not show the ridge is unimportant. The adaptive-walk convergence that identified it
-stands on its own evidence~\cite{muzata}, and this analysis says only that contact-network
+rests on its own evidence~\cite{muzata}, and this analysis only says that contact-network
 topology does not independently corroborate it.
 
-It does not show the ridge is not compensatory. Compensation is an energetic and causal claim.
-Topology can show that residues are positioned to play a role; it cannot show that they do,
-and a set of residues can be energetically load-bearing without being topologically
+It does not show the ridge is not compensatory. Compensation is an energetic and causal
+claim. Topology can show that residues are positioned to play a role; it cannot show that
+they do, and residues can be energetically load-bearing without being topologically
 exceptional.
 
-It does not settle the positional question the project set out to ask. That question is
-whether ridge residues lie on the structural paths between the mutation sites and the active
-and NADPH sites, and it requires residue lists that were not available. Nothing here
-substitutes for it: participation measures bridging between communities found by an algorithm,
-not bridging between two specified functional regions.
+It does not settle the positional question the project set out to ask, which is whether ridge
+residues lie on the structural paths between the mutation sites and the active and NADPH
+sites. That needs residue lists that were not available. Participation measures bridging
+between communities found by an algorithm, not bridging between two specified functional
+regions, so it is a proxy at best.
 
-What the result does do is set the standard of evidence for the claims that remain. A
-spatially clustered residue set will look special against a scattered null on almost any
-network statistic, so any future claim of ridge specificity, including the shortest-path
-claim, has to be made against a geometry-matched control to mean anything.
+What the result does establish is a standard for the claims that remain. A spatially
+clustered residue set will look special against a scattered null on almost any network
+statistic, so any future claim of ridge specificity, including the shortest-path claim, needs
+a geometry-matched control.
 
 %% ===================================================== 8. Conclusion
 \chapter{Conclusion and Future Work}
 
 \section{Summary}
 Three one-microsecond trajectories were converted into thirty time-resolved contact networks
-and analysed. The construction was validated first: contact networks are stable across a
+and analysed. The construction was validated first. Contact networks are stable across a
 microsecond and robust to the occupancy threshold, because occupancy is bimodal and the
-threshold cuts through an empty region; correlation networks are not, because correlation is
-unimodal and any cutoff sits in crowded territory; and the hybrid is close to the contact
-network with reweighted edges rather than an independent line of evidence.
+threshold falls in an empty region. Correlation networks are not, because correlation is
+unimodal and any cutoff falls in a crowded one. The hybrid is close to the contact network
+with reweighted edges rather than an independent line of evidence.
 
-On that foundation, global network organisation is conserved across wild type, S99N and I155L,
-with every network connected and the mean degree, efficiency, path length and modularity
-varying by a few percent. That conservation does not extend to individual contacts: roughly
-three contact edges in ten differ from wild type, and the differences concentrate in residues
-16--27 and 66--90 in both mutants, whose turnover profiles correlate at $r = 0.90$. At the
-mutation sites the substitution reduces local hubness and raises inter-module connection, in
-the direction the concurrent study reports.
+On that basis, global network organisation is conserved across the three variants, with every
+network connected and the global measures varying by a few percent, which is comparable to
+their variation across windows within a single variant. Individual contacts are much less
+conserved: about three edges in ten differ from wild type, concentrated in residues 16--27
+and 66--90, and the two mutants' turnover profiles correlate at $r = 0.90$. At the mutation
+sites the substitution reduces local hubness and raises inter-module connection.
 
-The central result is negative. The latent compensatory ridge appears distinctive against
-randomly drawn residue sets, with elevated participation and reduced contact turnover, but it
-is also a compact region of the structure, and compactness accounts for most of the effect.
-Against geometry-matched sets the turnover difference vanishes, the participation difference
-survives only marginally and only under one of three community-detection methods, and node
-removal shows no ridge-specific effect on global efficiency. The contact networks do not
-independently corroborate the ridge's proposed structural role.
+The central result is negative. The ridge appears distinctive against randomly drawn residue
+sets, but it is a compact region of the structure and compactness accounts for most of the
+effect. Against geometry-matched sets the turnover difference vanishes, the two remaining
+nominally significant results are weak once multiple testing is considered, the stronger of
+them holds under only one of three community-detection methods, and node removal shows
+nothing. The contact networks do not independently corroborate the ridge's proposed
+structural role.
 
 \section{Immediate Next Steps}
-The shortest-path analysis is the one piece of the original objectives that remains
-unaddressed and is ready to run the moment the active-site and NADPH-site lists arrive. It
-must be posed against the spatially matched null from the outset, for the reason this report
-establishes.
+Three things follow directly, in rough order of how cheap they are.
 
-Rebuilding on heavy atoms rather than C$\alpha$ positions would let the second objective be
-asked properly. A C$\alpha$ network records proximity, so the chemistry of a substitution is
-visible only when it moves a backbone. The cost is roughly sixty times the computation, which
-is a scoping decision to take deliberately.
+The sensitivity checks in Section~\ref{sec:limits} should be run: the analysis repeated on
+windows 5--10, a multiple-comparison correction applied to Table~\ref{tab:ridge}, and the
+matched null regenerated at a tighter tolerance. None of these needs new simulation, and
+together they would settle how much of the remaining participation signal is real.
 
-The correlation construction should either be abandoned for variant comparison or replaced by
-a fixed-density or weighted formulation. Section~\ref{sec:dccmfail} sets out the three
-options; the hybrid already implements the most defensible of them.
+The shortest-path analysis is the one original objective still unaddressed, and it is ready
+to run if the active-site and NADPH-site lists arrive. It should be posed against the matched
+null from the start.
+
+Rebuilding on heavy atoms or side-chain centroids would let the second objective be asked
+properly, at roughly sixty times the computation.
 
 \section{Beyond Graph Theory}
-Nothing in a contact network can establish compensation, which is a causal and energetic
-claim. Positioning comes first, and is what the shortest-path analysis would settle.
-Specificity follows from geometry-matched permutation tests, which this report implements.
-Necessity would come from removing ridge residues and measuring whether communication degrades
-more than when matched random sets are removed, which this report tested and did not find.
+Nothing in a contact network can establish compensation, which is an energetic and causal
+claim. Positioning is what the shortest-path analysis would settle; specificity is what the
+geometry-matched tests here were built for; necessity is what node removal tested and did not
+find.
 
-Beyond that the question leaves graph theory. Energetic calculations, MM/PBSA or free energy
-perturbation, are what would measure whether a destabilising substitution is offset. The
-strictest form is epistasis, since compensation means non-additivity: if the free energy
-change of a resistance mutation combined with a ridge mutation is not the sum of the two
-separately, the sites interact. No network measurement can establish that, which is where the
-ongoing Bis-ANS and FTIR work on M95I and F164A becomes decisive.
+Past that the question leaves graph theory. MM/PBSA or free energy perturbation would measure
+whether a destabilising substitution is actually offset. The strictest form is epistasis,
+since compensation means non-additivity: if the free energy change of a resistance mutation
+combined with a ridge mutation is not the sum of the two separately, the sites interact. No
+network measurement can show that, which is where the Bis-ANS and FTIR work on M95I and F164A
+becomes decisive.
 
-Networks nominate candidates rather than establishing causation. The contribution of the work
-reported here is twofold: the networks doing the nominating have been shown to be stable,
-threshold-robust and well enough understood to say which of their outputs can be trusted; and
-the standard for testing such a nomination has been made explicit. A spatially clustered
-residue set will look exceptional against a scattered null on nearly any network statistic,
-and a control that does not hold geometry fixed will confirm whatever it is asked to confirm.
+The useful contribution here is twofold. The networks have been characterised well enough to
+say which of their outputs can be trusted, and the test of the ridge has been set up so that
+a negative answer is informative rather than an artefact of a badly chosen control.
 
 %% ===================================================== 9. Code
-\chapter{Code Link on Git}
+\chapter{Code Availability and Reproducibility}
 All analysis code is maintained at:
 \begin{center}
 \url{https://github.com/omnomnomm/dfhr_graph_analysis}
@@ -1283,23 +1321,24 @@ diagnostics, with the variant list set at the top so any subset can be rebuilt.
 \texttt{notebooks/RMSD.ipynb} and \texttt{notebooks/Graph\_Analysis.ipynb} hold the
 equilibration check and the exploratory graph work.
 
-\texttt{scripts/endsem\_analysis.py} carries the analysis of Chapter~\ref{ch:analysis}: it
-loads the cached graphs, builds the nonzero-occupancy networks, computes global and node-level
-metrics, generates both null populations and runs every test reported there, writing a single
-results file. \texttt{scripts/endsem\_figures.py} renders the figures from that file, so no
-figure depends on a recomputation.
+\texttt{scripts/endsem\_analysis.py} carries Chapter~\ref{ch:analysis}. It loads the cached
+graphs, builds the nonzero-occupancy networks, computes the global and node-level metrics,
+generates both null populations and runs every test reported there, writing a single results
+file. \texttt{scripts/endsem\_figures.py} renders the figures from that file, so no figure
+depends on a recomputation. The random seed is fixed at the top of the analysis script, so
+the null populations and every $p$-value in Table~\ref{tab:ridge} reproduce exactly.
 
-\texttt{analysis/networks/} receives the pickled NetworkX graph objects, one file per variant
-and network type, each holding ten windows, and \texttt{analysis/metrics/} the results file.
-\texttt{figures/} receives the output figures in one subdirectory per section, and
+\texttt{analysis/networks/} holds the pickled NetworkX graph objects, one file per variant
+and network type, each with ten windows; \texttt{analysis/metrics/} holds the results file;
+\texttt{figures/} holds the output figures, one subdirectory per section; and
 \texttt{report/} holds the LaTeX source of this document.
 
-The pipeline caches intermediate products, so a rerun does not repeat the expensive steps.
-Coordinate extraction takes around 140 seconds per variant and is cached as a NumPy array, and
-occupancy matrices are cached per window, so the second-half analysis runs end to end in a few
-minutes on the saved products. Raw trajectories are not in the repository, since they run to
-tens of gigabytes per variant with water retained; paths to them are set in the configuration
-cell at the top of the notebook.
+The pipeline caches intermediate products. Coordinate extraction takes around 140 seconds per
+variant and is cached as a NumPy array, and occupancy matrices are cached per window, so the
+analysis in Chapter~\ref{ch:analysis} runs end to end in a few minutes on the saved products.
+Raw trajectories are not in the repository, since they run to tens of gigabytes per variant
+with water retained; paths to them are set in the configuration cell at the top of the
+construction notebook.
 
 %% ================================================= bibliography
 \begin{thebibliography}{99}
@@ -1324,14 +1363,43 @@ in falciparum malaria. \textit{Proceedings of the National Academy of Sciences},
 D. V. Santi. Antifolate-resistant mutants of \textit{Plasmodium falciparum} dihydrofolate
 reductase. \textit{Proceedings of the National Academy of Sciences}, 94(4):1124--1129, 1997.
 
-\bibitem{atilgan} A. R. Atilgan, P. Akan, and C. Baysal. Small-world communication of residues
-and significance for protein dynamics. \textit{Biophysical Journal}, 86(1):85--91, 2004.
+\bibitem{yuvaniyama} J. Yuvaniyama, P. Chitnumsub, S. Kamchonwongpaisan, J. Vanichtanankul,
+W. Sirawaraporn, P. Taylor, M. D. Walkinshaw, and Y. Yuthavong. Insights into antifolate
+resistance from malarial DHFR-TS structures. \textit{Nature Structural Biology},
+10(5):357--365, 2003.
+
+\bibitem{yuthavong} Y. Yuthavong et al. Malarial dihydrofolate reductase as a paradigm for
+drug development against a resistance-compromised target. \textit{Proceedings of the National
+Academy of Sciences}, 109(42):16823--16828, 2012.
+
+\bibitem{brown} K. M. Brown, M. S. Costanzo, W. Xu, S. Roy, E. R. Lozovsky, and D. L. Hartl.
+Compensatory mutations restore fitness during the evolution of dihydrofolate reductase.
+\textit{Molecular Biology and Evolution}, 27(12):2682--2690, 2010.
+
+\bibitem{vendruscolo} M. Vendruscolo, N. V. Dokholyan, E. Paci, and M. Karplus. Small-world
+view of the amino acids that play a key role in protein folding. \textit{Physical Review E},
+65:061910, 2002.
+
+\bibitem{atilgan} A. R. Atilgan, P. Akan, and C. Baysal. Small-world communication of
+residues and significance for protein dynamics. \textit{Biophysical Journal},
+86(1):85--91, 2004.
+
+\bibitem{brinda} K. V. Brinda and S. Vishveshwara. A network representation of protein
+structures: implications for protein stability. \textit{Biophysical Journal},
+89(6):4159--4170, 2005.
 
 \bibitem{silveira} C. H. da Silveira, D. E. V. Pires, R. C. Minardi, C. Ribeiro,
 C. J. M. Veloso, J. C. D. Lopes, W. Meira, G. Neshich, C. H. I. Ramos, R. Habesch, and
 M. M. Santoro. Protein cutoff scanning: a comparative analysis of cutoff dependent and cutoff
 free methods for prospecting contacts in proteins. \textit{Proteins: Structure, Function, and
 Bioinformatics}, 74(3):727--743, 2009.
+
+\bibitem{dipaola} L. Di Paola and A. Giuliani. Protein contact network topology: a natural
+language for allostery. \textit{Current Opinion in Structural Biology}, 31:43--48, 2015.
+
+\bibitem{delsol} A. del Sol, H. Fujihashi, D. Amoros, and R. Nussinov. Residues crucial for
+maintaining short paths in network communication mediate signaling in proteins.
+\textit{Molecular Systems Biology}, 2:2006.0019, 2006.
 
 \bibitem{sethi} A. Sethi, J. Eargle, A. A. Black, and Z. Luthey-Schulten. Dynamical networks
 in tRNA:protein complexes. \textit{Proceedings of the National Academy of Sciences},
@@ -1344,18 +1412,26 @@ L. S. D. Caves. Bio3d: an R package for the comparative analysis of protein stru
 \bibitem{guimera} R. Guimer\`a and L. A. N. Amaral. Functional cartography of complex
 metabolic networks. \textit{Nature}, 433(7028):895--900, 2005.
 
+\bibitem{girvan} M. Girvan and M. E. J. Newman. Community structure in social and biological
+networks. \textit{Proceedings of the National Academy of Sciences},
+99(12):7821--7826, 2002.
+
+\bibitem{newman} M. E. J. Newman. Modularity and community structure in networks.
+\textit{Proceedings of the National Academy of Sciences}, 103(23):8577--8582, 2006.
+
+\bibitem{blondel} V. D. Blondel, J.-L. Guillaume, R. Lambiotte, and E. Lefebvre. Fast
+unfolding of communities in large networks. \textit{Journal of Statistical Mechanics: Theory
+and Experiment}, 2008(10):P10008, 2008.
+
 \bibitem{albert} R. Albert, H. Jeong, and A.-L. Barab\'asi. Error and attack tolerance of
 complex networks. \textit{Nature}, 406:378--382, 2000.
-
-\bibitem{dipaola} L. Di Paola and A. Giuliani. Protein contact network topology: a natural
-language for allostery. \textit{Current Opinion in Structural Biology}, 31:43--48, 2015.
 
 \bibitem{muzata} D. Muzata et al. Adaptive landscapes of \textit{Plasmodium falciparum}
 dihydrofolate reductase reveal pathways to antifolate resistance. \textit{bioRxiv}, 2026.
 
 \bibitem{icbcb} D. Muzata, R. Sethi, P. D. Upadhyay, and S. Chowdhury. Time-resolved residue
 networks reveal local reorganization in \textit{Plasmodium falciparum} dihydrofolate
-reductase. Submitted, ICBCB 2027.
+reductase. Manuscript under review, 2026.
 
 \end{thebibliography}
 
