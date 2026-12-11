@@ -4,11 +4,6 @@ private/
 # editor and OS cruft
 .DS_Store
 
-# agent/tooling scratch
-.claude/
-.claude*/
-CLAUDE.md
-
 # LaTeX build artefacts
 *.aux
 *.log
